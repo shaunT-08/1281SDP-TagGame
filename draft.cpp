@@ -539,9 +539,17 @@ void credits()
     // print credits
     LCD.Clear();
     LCD.SetFontScale(1);
+    LCD.SetFontColor(DARKSEAGREEN);
+    LCD.WriteAt("DOOMSDAY GAMES",70,0);
     LCD.SetFontColor(WHITE);
-    LCD.WriteAt("WIP",140,111);
-
+    LCD.SetFontScale(0.5);
+    LCD.WriteAt("Developed by Shaun Thomas and Rowan Downie", 30, 40);
+    LCD.WriteAt("References:", 30, 80);
+    LCD.WriteAt("- OSU FEH 1281.01 SDP Simulator Tutorials", 30, 100);
+    LCD.WriteAt("- TBD", 30, 120);
+    LCD.WriteAt("- TBD", 30, 140);
+    LCD.WriteAt("- TBD", 30, 160);
+    
     // The 'exit_button' function is called to give the user the option to return to the menu screen.
     exit_button();
 }
