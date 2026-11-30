@@ -1,25 +1,35 @@
+//-----------------------------------------------------------------------------------------------------------------------------------------
+// PRE-PROCESSING:
+//-----------------------------------------------------------------------------------------------------------------------------------------
+
+// The necessary libraries are included here. 
 #include "FEHImages.h"
 #include "FEHLCD.h"
 #include "FEHUtility.h"
 #include "FEHKeyboard.h"
 
+// The 'statsc' class type is used to store the number of wins and the fastest time out for each player. 
 class statsc
 {
+    // 'Owins' and 'Otime' are Ohio State's wins and times. 
+    // 'Mwins' and 'Mtime' are Michigan's wins and times. 
     public:
         int Owins;
         int Mwins;
         float Otime;
         float Mtime;
-        
+    
+    // The 'statsc' builder function initializes the variables for the statistics menu page. 
     statsc()
     {
         Owins = 0;
         Mwins = 0;
-        Otime = 30.0;
-        Mtime = 30.0;
+        Otime = 20.0;
+        Mtime = 20.0;
     }
 };
 
+// The function prototypes are given here. For an overview of each function, see the function definition section. 
 float GameClock(float);
 int Menu();
 int game(int turn, statsc *stats);
@@ -28,16 +38,30 @@ void instructions();
 void credits();
 void exit_button();
 
+//-----------------------------------------------------------------------------------------------------------------------------------------
+// MAIN FUNCTION:
+//-----------------------------------------------------------------------------------------------------------------------------------------
+
+// The main program is initialized. 
 int main() 
 {
+    // The variables 'choice' and 'turn' are used to keep track of the user's menu selection and which team's turn it is to be 'it' respectively. 
+    // 'Turn' is initialized to 1 so that Ohio State starts by default. 
     int choice, turn=1;
+
+    // A version of the 'statsc' class called 'stats' is declared to save the information from each round. 
     statsc stats;
 
+    // The main 'while' loop runs indefinitely until the user selects 'quit'.  
     while(true)
     {
+        // The user's menu selection is saved to 'choice'. 
         choice = Menu();
+
+        // If the user selects 'QUIT'...
         if (choice ==0)
         {
+            // A closing message is displayed to the screen and the game closes. 
             LCD.Clear();
             LCD.SetFontColor(WHITE);
             LCD.SetFontScale(1);
@@ -45,18 +69,26 @@ int main()
             Sleep(3000);
             return(0);
         }
+
+        // If the user selects 'PLAY'...
         if (choice ==1)
         {
             turn = game(turn, &stats);
         }
+
+        // If the user selects 'STATS'...
         if (choice ==2)
         {
             statsf(&stats);
         }
+
+        // If the user selects 'How To Play'...
         if (choice ==3)
         {
             instructions();
         }
+
+        // If the user selects 'Credits'...
         if (choice ==4)
         {
             credits();
@@ -64,12 +96,25 @@ int main()
     }
 }
 
+//-----------------------------------------------------------------------------------------------------------------------------------------
+// FUNCTION DEFINITIONS:
+//-----------------------------------------------------------------------------------------------------------------------------------------
+
+//-----------------------------------------------------------------------------------------------------------------------------------------
+// MAIN GAME FUNCTION:
+//-----------------------------------------------------------------------------------------------------------------------------------------
+
+// Inputs: 'turn' recorder variable, pointer to the 'statsc' class type 'stats'. 
 int game(int turn, statsc *stats)
 {
     LCD.SetBackgroundColor(BLACK);
     LCD.Clear();
+
+    // This 'if - else if' structure reads the 'turn' variable in order to determine whose turn it is to be 'it'. 
     if (turn ==1)
     {   
+        // Ohio chases Michigan. 
+        // Brief instructions are printed to the screen. 
         LCD.SetFontColor(RED);
         LCD.SetFontScale(1);
         LCD.WriteAt("Ohio's Turn! Tag Michigan!", 5, 110);
@@ -78,6 +123,8 @@ int game(int turn, statsc *stats)
     }
     else if (turn ==2)
     {
+        // Michigan chases Ohio.
+        // Brief instructions are printed to the screen. 
         LCD.SetFontColor(BLUE);
         LCD.SetFontScale(1);
         LCD.WriteAt("Michigan's Turn! Tag Ohio!", 5, 110);
@@ -85,16 +132,25 @@ int game(int turn, statsc *stats)
         LCD.Clear();
     }
     
-    int x1 = 50, y1 = 110;
-    int x2 = 270, y2 = 110;
-    int r = 10;
+    // The following variables are declared to record the x and y coordinates of the players. 
 
+    // Ohio starts at (50,110).
+    int x1 = 50, y1 = 110;
+
+    // Michigan starts at (270,110)
+    int x2 = 270, y2 = 110;
+
+    // The radius of the circles is defined. 
+    CONST int r = 10;
+
+    // Lines marking the borders are drawn in the simulator. 
     LCD.SetFontColor(WHITE);
     LCD.DrawHorizontalLine( 1, 1, 319 );
     LCD.DrawHorizontalLine( 239, 1, 319 );
     LCD.DrawVerticalLine(1, 1, 239);
     LCD.DrawVerticalLine(319, 1, 239);
 
+    // The players' characters are drawn in the simulator. 
     LCD.SetFontColor(RED);
     LCD.DrawCircle(x1, y1, r);
     LCD.FillCircle(x1, y1, r);
@@ -103,16 +159,24 @@ int game(int turn, statsc *stats)
     LCD.FillCircle(x2, y2, r);
     LCD.Update();
 
+    // The variable 'start_time' records the time that the round began. 
     float start_time;
     start_time = TimeNow();
 
+    // The following 'while' structure is the heart of the game.
+    // This structure allows for character movement, records when a player is tagged, and sets the time limit. 
     while (true) {
+
+        // OHIO MOVEMENT
+
+        // The program waits until W,A,S, or D is pressed and moves the avatar accordingly. 
+        // The 'if' statements in the middle of the movement mechanic set the borders of the game. 
+
         if(Keyboard.isPressed(KEY_W))
         {
             LCD.SetFontColor(BLACK);
             LCD.FillCircle(x1, y1, r);
-            if (12 < y1)
-            {
+            if (12 < y1){
             y1-=2;
             }
             LCD.SetFontColor(RED);
@@ -122,8 +186,7 @@ int game(int turn, statsc *stats)
         {
             LCD.SetFontColor(BLACK);
             LCD.FillCircle(x1, y1, r);
-            if (12 < x1)
-            {
+            if (12 < x1){
             x1-=2;
             }
             LCD.SetFontColor(RED);
@@ -133,8 +196,7 @@ int game(int turn, statsc *stats)
         {
             LCD.SetFontColor(BLACK);
             LCD.FillCircle(x1, y1, r);
-            if (308 > x1)
-            {
+            if (308 > x1){
             x1+=2;
             }
             LCD.SetFontColor(RED);
@@ -144,31 +206,33 @@ int game(int turn, statsc *stats)
         {
             LCD.SetFontColor(BLACK);
             LCD.FillCircle(x1, y1, r);
-            if (228 > y1)
-            {
+            if (228 > y1){
             y1+=2;
             }
             LCD.SetFontColor(RED);
             LCD.FillCircle(x1, y1, r);
         }
+
+        // MICHIGAN MOVEMENT
+
+        // The program waits until the UP,LEFT,DOWN, or RIGHT key is pressed and moves the avatar accordingly. 
+        // The 'if' statements in the middle of the movement mechanic set the borders of the game. 
+
         if(Keyboard.isPressed(KEY_UP))
         {
             LCD.SetFontColor(BLACK);
             LCD.FillCircle(x2, y2, r);
-            if (12 < y2)
-            {
+            if (12 < y2){
             y2-=2;
             }
             LCD.SetFontColor(BLUE);
             LCD.FillCircle(x2, y2, r);
         }
-
         if(Keyboard.isPressed(KEY_LEFT))
         {
             LCD.SetFontColor(BLACK);
             LCD.FillCircle(x2, y2, r);
-            if (12 < x2)
-            {
+            if (12 < x2){
             x2-=2;
             }
             LCD.SetFontColor(BLUE);
@@ -178,33 +242,35 @@ int game(int turn, statsc *stats)
         {
             LCD.SetFontColor(BLACK);
             LCD.FillCircle(x2, y2, r);
-            if (308 > x2)
-            {
+            if (308 > x2){
             x2+=2;
             }
             LCD.SetFontColor(BLUE);
             LCD.FillCircle(x2, y2, r);
         }
-
         if(Keyboard.isPressed(KEY_DOWN))
         {
             LCD.SetFontColor(BLACK);
             LCD.FillCircle(x2, y2, r);
-            if (228 > y2)
-            {
+            if (228 > y2){
             y2+=2;
             }
             LCD.SetFontColor(BLUE);
             LCD.FillCircle(x2, y2, r);
         }
 
-        float timeAlive;
-        timeAlive = GameClock(start_time);
+        // The 'GameClock' function takes the variable 'start_time' as an input and returns the amount of elapsed time for a round. 
+        float timeAlive = GameClock(start_time);
 
+        // TIMER
+
+        // If the elapsed time reaches 20 seconds..
         if(timeAlive >= 20)
         {
-             if (turn ==1)
+            // If it is currently Ohio's turn...
+            if (turn ==1)
             {
+                // Michigan scores a point and a 'game over' message is printed to the screen. 
                 stats->Mwins++;
                 LCD.Clear();
                 LCD.SetFontColor(WHITE);
@@ -212,10 +278,15 @@ int game(int turn, statsc *stats)
                 LCD.WriteAt("Time's Up! Michigan Won!", 20, 110);
                 LCD.Update();
                 Sleep(2.0);
+
+                // The 'game' function returns 2 so that the next round starts with Michigan. 
                 return 2;
             }
+
+            // If it is currently Michigan's turn...
             if (turn ==2)
             {
+                // Ohio scores a point and a 'game over' message is printed to the screen. 
                 stats->Owins++;
                 LCD.Clear();
                 LCD.SetFontColor(WHITE);
@@ -223,115 +294,182 @@ int game(int turn, statsc *stats)
                 LCD.WriteAt("Time's Up! Ohio Won!", 35, 110);
                 LCD.Update();
                 Sleep(2.0);
+
+                // The 'game' function returns 1 so that the next round starts with Ohio.
                 return 1;
             }
         }
 
+        // TAG MECHANIC
+
+        // The following logic checks if the players have collided. 
+        // The program achieves this by using the equation:
+
+        // sqrt((x1-x2)^2 + (y1-y2)^2) <= 2r
+        // or (x1-x2)^2 + (y1-y2)^2 <= (2r)^2
+
+        // This equation was derived from the pythagorean theorem and solves for the straight line distance between the two circles.
+        // If the distance is less than 20 (2x the radius), then the program considers the players to have collided. 
+
         int dx = x1 - x2;
         int dy = y1 - y2;
+
+        // If the avatars collide...
         if ((dx * dx) + (dy * dy) <= (2 * r) * (2 * r))
         {
+            // A 'game over' message is printed to the screen. 
             LCD.SetFontColor(WHITE);
             LCD.SetFontScale(1);
             LCD.WriteAt("TAGGED!", 120, 110);
             LCD.Update();
             Sleep(2.0);
 
+            // If it is currently Ohio's turn... 
             if (turn ==1)
             {
+                // Ohio scores a point. 
                 stats->Owins++;
+
+                // This 'if' statement determines whether Michigan has experienced its quickest 'out' so far. 
                 if (timeAlive < stats->Mtime)
                 {
+                    // The time is recorded to 'stats'. 
                     stats->Mtime = timeAlive;
                 }
+
+                // The 'game' function returns 2 so that the next round starts with Michigan. 
                 return 2;
             }
+
+            // If it is currently Michigan's turn...
             if (turn ==2)
             {
+                // Michigan scores a point. 
                 stats->Mwins++;
+
+                // This 'if' statement determines whether Ohio has experienced its quickest 'out' so far. 
                 if (timeAlive < stats->Otime)
                 {
+                    // The time is recorded to 'stats'. 
                     stats->Otime = timeAlive;
                 }
+
+                // The 'game' function returns 1 so that the next round starts with Ohio. 
                 return 1;
             }
-            break;
         }
         LCD.Update();
     }
 }
 
+//-----------------------------------------------------------------------------------------------------------------------------------------
+// GAMECLOCK FUNCTION:
+//-----------------------------------------------------------------------------------------------------------------------------------------
+
+// Inputs: 'start_time'.
 float GameClock(float start_time)
 {
-    float t_now;
-    t_now=TimeNow()-start_time;
-    return t_now;
+    // The elapsed time is determined by subtracting the starting time from the current time. 
+    float t_elapsed = TimeNow()-start_time;
+
+    // The elapsed time is retrned as a float point variable. 
+    return t_elapsed;
 }
+
+//-----------------------------------------------------------------------------------------------------------------------------------------
+// MENU FUNCTION:
+//-----------------------------------------------------------------------------------------------------------------------------------------
 
 int Menu()
 {
     LCD.Clear();
+    LCD.SetFontScale(1);
 
-    
+    // An image is called as a background for the menu screen. 
     FEHImage helmets("OhioState.png");
     helmets.Draw(0, 0);
 
+    // 'PLAY' button is created. 
     FEHIcon::Icon play_button;
-    FEHIcon::Icon quit_button;
-    FEHIcon::Icon stats_button;
-    FEHIcon::Icon instructions_button;
-    FEHIcon::Icon credits_button;
-
-    LCD.SetFontScale(1);
     play_button.SetProperties("PLAY", 70, 80, 80, 40, GREEN, WHITE);
-    quit_button.SetProperties("QUIT", 170, 80, 80, 40, RED, WHITE);
-    stats_button.SetProperties("STATS", 70, 130, 180, 30, WHITE, WHITE);
-    instructions_button.SetProperties("How To Play", 70, 170, 180, 30, WHITE, WHITE); 
-    credits_button.SetProperties("Credits", 70, 210, 180, 30, GRAY, GRAY);
-
     play_button.Draw();
+
+    // 'QUIT' button is created. 
+    FEHIcon::Icon quit_button;
+    quit_button.SetProperties("QUIT", 170, 80, 80, 40, RED, WHITE);
     quit_button.Draw();
+
+    // 'STATS' button is created. 
+    FEHIcon::Icon stats_button;
+    stats_button.SetProperties("STATS", 70, 130, 180, 30, WHITE, WHITE);
     stats_button.Draw();
+
+    // 'How To Play' button is created. 
+    FEHIcon::Icon instructions_button;
+    instructions_button.SetProperties("How To Play", 70, 170, 180, 30, WHITE, WHITE); 
     instructions_button.Draw();
+
+    // 'Credits' button is created. 
+    FEHIcon::Icon credits_button;
+    credits_button.SetProperties("Credits", 70, 210, 180, 30, GRAY, GRAY);
     credits_button.Draw();
 
+    // The title is printed to the screen. 
     LCD.SetFontColor(WHITE);
     LCD.SetFontScale(2);
     LCD.WriteAt("THE Game", 60, 20);
     LCD.Update();
 
+    // The variables 'x' and 'y' are initialized to track the cursor. 
     float x, y;
+
+    // This 'while' loop determines whether any of the icons on the menu page have been selected. 
     while (true)
     {
         LCD.Update();
+
+        // This 'if' structure detects when the user clicks on the screen. 
         if (LCD.Touch(&x, &y))
         {
+            // This 'if' structure detects where the user has clicked. 
             if (play_button.Pressed(x, y, 0))
             {
+                // 'menu' returns 1 for PLAY. 
                 return 1;
             }
             else if (quit_button.Pressed(x, y, 0))
             {
+                // 'menu' returns 0 for QUIT.
                 return 0;
             }
             else if (stats_button.Pressed(x, y, 0))
             {
+                // 'menu' returns 2 for STATS.
                 return 2;
             }
             else if (instructions_button.Pressed(x, y, 0))
             {
+                // 'menu' returns 3 for How To Play.
                 return 3;
             }
             else if (credits_button.Pressed(x, y, 0))
             {
+                // 'menu' returns 4 for Credits.
                 return 4;
             }
         }
     }
 }
 
+//-----------------------------------------------------------------------------------------------------------------------------------------
+// STATS FUNCTION:
+//-----------------------------------------------------------------------------------------------------------------------------------------
+
+// Inputs: Pointer to the class 'stats'. 
 void statsf(statsc *stats)
 {
+    // The categories are printed to the screen. 
+    // 'stats' tracks the number of wins and the fastest time out for each user. 
     LCD.Clear();
     LCD.SetFontScale(0.5);
     LCD.SetFontColor(WHITE);
@@ -339,8 +477,11 @@ void statsf(statsc *stats)
     LCD.WriteRC("Michigan Fastest Loss:",4,0);
     LCD.WriteRC("Ohio Wins:",9,0);
     LCD.WriteRC("Ohio Fastest Loss:",11,0);
+
+    // The variables from 'stats' are called to fill in the page. 
+    // The 'if' structure determines whether or not a time has been set. If not, the slot is initialized to "--.---".
     LCD.WriteRC(stats->Mwins,2,30);
-    if (stats->Mtime == 30.000)
+    if (stats->Mtime == 20.000)
     {
         LCD.WriteRC("--.---",4,30);
     }
@@ -349,7 +490,7 @@ void statsf(statsc *stats)
         LCD.WriteRC(stats->Mtime,4,30);
     }
     LCD.WriteRC(stats->Owins,9,30);
-    if (stats->Otime == 30.000)
+    if (stats->Otime == 20.000)
     {
         LCD.WriteRC("--.---",11,30);
     }
@@ -358,7 +499,10 @@ void statsf(statsc *stats)
         LCD.WriteRC(stats->Otime,11,30);
     }
     
+    // The following block sets up the different achievements that the players can earn. 
+    // The achievements are printed under stats in gray and turn green once the conditions for each have been met. 
 
+    // Achivement for getting tagged in less than 5 seconds. 
     LCD.SetFontColor(GRAY);
     if (stats->Mtime < 5 || stats->Otime<5)
     {
@@ -366,6 +510,8 @@ void statsf(statsc *stats)
     }
     LCD.WriteRC("Achievement Unlocked: Make it Quick",15,0);
     LCD.WriteRC("(Get tagged in under 5 seconds)",16,0);
+
+    // Achivement for leading by 10 wins or more. 
     LCD.SetFontColor(GRAY);
     if (stats->Mwins - stats->Owins >= 10 || stats->Owins - stats->Mwins >= 10)
     {
@@ -373,6 +519,8 @@ void statsf(statsc *stats)
     }
     LCD.WriteRC("Achievement Unlocked: Stop the Bleeding",18,0);
     LCD.WriteRC("(Lead by 10 wins)",19,0);
+
+    // Achivement for playing 50 rounds or more. 
     LCD.SetFontColor(GRAY);
     if (stats->Mwins+stats->Owins >= 50)
     {
@@ -381,8 +529,13 @@ void statsf(statsc *stats)
     LCD.WriteRC("Achievement Unlocked: You're still here?",21,0);
     LCD.WriteRC("(Play over 50 games in one session)",22,0);
 
+    // The 'exit_button' function is called to give the user the option to return to the menu screen. 
     exit_button();
 }
+
+//-----------------------------------------------------------------------------------------------------------------------------------------
+// CREDITS FUNCTION:
+//-----------------------------------------------------------------------------------------------------------------------------------------
 
 void credits()
 {
@@ -391,29 +544,48 @@ void credits()
     LCD.SetFontScale(1);
     LCD.SetFontColor(WHITE);
     LCD.WriteAt("WIP",140,111);
+
+    // The 'exit_button' function is called to give the user the option to return to the menu screen.
     exit_button();
 }
 
+//-----------------------------------------------------------------------------------------------------------------------------------------
+// INSTRUCTIONS FUNCTION:
+//-----------------------------------------------------------------------------------------------------------------------------------------
+
 void instructions()
 {
+    // The rules and keybinds are printed to the screen. 
     LCD.Clear();
     LCD.SetFontScale(0.5);
     LCD.SetFontColor(WHITE);
     LCD.Write("\n\n");
-    LCD.Write("Keybinds:\n\nOhio State - WASD to move.\nMichigan - Arrow Keys to move.\n\n\n");
-    LCD.Write("Rules:\n\nTHE Game is a turn-based tag game where each player will be given the opportunity to tag the other.\n\nThe chaser has 20 seconds to tag their opponent.    If the opponent is not tagged within that time, the opponent wins a point.\n\nThe amount of wins and the quickest time tagged by  each player is recorded under 'stats'.\n\n(Also check out the achievements under 'stats'!)");
+    LCD.Write("Keybinds:\n\nOhio State - WASD to move.\n\n\nMichigan - Arrow Keys to move.\n\n\n");
+    LCD.Write("Rules:\n\nTHE Game is a turn-based tag game where each player will be given the opportunity to tag the other.\n\n\nThe chaser has 20 seconds to tag their opponent.    If the opponent is not tagged within that time, the opponent wins a point.\n\n\nIf the chaser catches the other user before the     time is up, the chaser wins a point.\n\n\nThe amount of wins and the quickest time tagged by  each player is recorded under 'stats'.\n\n\n(Also check out the achievements under 'stats'!)");
+
+    // The 'exit_button' function is called to give the user the option to return to the menu screen.
     exit_button();
 }
 
+//-----------------------------------------------------------------------------------------------------------------------------------------
+// EXIT BUTTON FUNCTION:
+//-----------------------------------------------------------------------------------------------------------------------------------------
+
 void exit_button()
 {
+    // This function sets up a universal exit button that quits the current page and sends the user back to the main menu. 
+
+    // 'x' and 'y' are initialized to track the mouse coordinates. 
     int x, y;
+
+    // The button is drawn to the screen in the upper right-hand corner. 
     FEHIcon::Icon Exit;
     LCD.SetFontScale(1);
     Exit.SetProperties("X", 306, 2, 12, 12, BLACK, RED);
     Exit.Draw();
     LCD.Update();
 
+    // This 'while' loop and 'if' statement structure checks to see if the button has been clicked. 
     while (true)
     {
         LCD.Update();
@@ -421,6 +593,7 @@ void exit_button()
         {
             if (Exit.Pressed(x, y, 0))
             {
+                // If the icon has been pressed, go back to the main menu. 
                 break;
             }
         }
