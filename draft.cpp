@@ -1,3 +1,4 @@
+#include "FEHImages.h"
 #include "FEHLCD.h"
 #include "FEHUtility.h"
 #include "FEHKeyboard.h"
@@ -9,13 +10,13 @@ class statsc
         int Mwins;
         float Otime;
         float Mtime;
-
+        
     statsc()
     {
         Owins = 0;
         Mwins = 0;
-        Otime = 0.0;
-        Mtime = 0.0;
+        Otime = 30.0;
+        Mtime = 30.0;
     }
 };
 
@@ -72,7 +73,7 @@ int game(int turn, statsc *stats)
         LCD.SetFontColor(RED);
         LCD.SetFontScale(1);
         LCD.WriteAt("Ohio's Turn! Tag Michigan!", 5, 110);
-        Sleep(3.0);
+        Sleep(3000);
         LCD.Clear();
     }
     else if (turn ==2)
@@ -80,7 +81,7 @@ int game(int turn, statsc *stats)
         LCD.SetFontColor(BLUE);
         LCD.SetFontScale(1);
         LCD.WriteAt("Michigan's Turn! Tag Ohio!", 5, 110);
-        Sleep(3.0);
+        Sleep(3000);
         LCD.Clear();
     }
     
@@ -197,22 +198,49 @@ int game(int turn, statsc *stats)
             LCD.FillCircle(x2, y2, r);
         }
 
+        float timeAlive;
+        timeAlive = GameClock(start_time);
+
+        if(timeAlive >= 20)
+        {
+             if (turn ==1)
+            {
+                stats->Mwins++;
+                LCD.Clear();
+                LCD.SetFontColor(WHITE);
+                LCD.SetFontScale(1);
+                LCD.WriteAt("Time's Up! Michigan Won!", 20, 110);
+                LCD.Update();
+                Sleep(2.0);
+                return 2;
+            }
+            if (turn ==2)
+            {
+                stats->Owins++;
+                LCD.Clear();
+                LCD.SetFontColor(WHITE);
+                LCD.SetFontScale(1);
+                LCD.WriteAt("Time's Up! Ohio Won!", 35, 110);
+                LCD.Update();
+                Sleep(2.0);
+                return 1;
+            }
+        }
+
         int dx = x1 - x2;
         int dy = y1 - y2;
-        float timeAlive;
         if ((dx * dx) + (dy * dy) <= (2 * r) * (2 * r))
         {
-            timeAlive = GameClock(start_time);
             LCD.SetFontColor(WHITE);
             LCD.SetFontScale(1);
             LCD.WriteAt("TAGGED!", 120, 110);
             LCD.Update();
             Sleep(2.0);
-        
+
             if (turn ==1)
             {
                 stats->Owins++;
-                if (timeAlive > stats->Mtime)
+                if (timeAlive < stats->Mtime)
                 {
                     stats->Mtime = timeAlive;
                 }
@@ -221,7 +249,7 @@ int game(int turn, statsc *stats)
             if (turn ==2)
             {
                 stats->Mwins++;
-                if (timeAlive > stats->Otime)
+                if (timeAlive < stats->Otime)
                 {
                     stats->Otime = timeAlive;
                 }
@@ -243,6 +271,11 @@ float GameClock(float start_time)
 int Menu()
 {
     LCD.Clear();
+
+    
+    FEHImage helmets("OhioState.png");
+    helmets.Draw(0, 0);
+
     FEHIcon::Icon play_button;
     FEHIcon::Icon quit_button;
     FEHIcon::Icon stats_button;
@@ -253,7 +286,7 @@ int Menu()
     play_button.SetProperties("PLAY", 70, 80, 80, 40, GREEN, WHITE);
     quit_button.SetProperties("QUIT", 170, 80, 80, 40, RED, WHITE);
     stats_button.SetProperties("STATS", 70, 130, 180, 30, WHITE, WHITE);
-    instructions_button.SetProperties("How To Play", 70, 170, 180, 30, GRAY, GRAY); 
+    instructions_button.SetProperties("How To Play", 70, 170, 180, 30, WHITE, WHITE); 
     credits_button.SetProperties("Credits", 70, 210, 180, 30, GRAY, GRAY);
 
     play_button.Draw();
@@ -302,14 +335,52 @@ void statsf(statsc *stats)
     LCD.Clear();
     LCD.SetFontScale(0.5);
     LCD.SetFontColor(WHITE);
-    LCD.WriteRC("Michigan Wins:",7,0);
-    LCD.WriteRC("Michigan Longest Time Alive:",9,0);
-    LCD.WriteRC("Ohio Wins:",14,0);
-    LCD.WriteRC("Ohio Longest Time Alive:",16,0);
-    LCD.WriteRC(stats->Mwins,7,30);
-    LCD.WriteRC(stats->Mtime,9,30);
-    LCD.WriteRC(stats->Owins,14,30);
-    LCD.WriteRC(stats->Otime,16,30);
+    LCD.WriteRC("Michigan Wins:",2,0);
+    LCD.WriteRC("Michigan Fastest Loss:",4,0);
+    LCD.WriteRC("Ohio Wins:",9,0);
+    LCD.WriteRC("Ohio Fastest Loss:",11,0);
+    LCD.WriteRC(stats->Mwins,2,30);
+    if (stats->Mtime == 30.000)
+    {
+        LCD.WriteRC("--.---",4,30);
+    }
+    else
+    {
+        LCD.WriteRC(stats->Mtime,4,30);
+    }
+    LCD.WriteRC(stats->Owins,9,30);
+    if (stats->Otime == 30.000)
+    {
+        LCD.WriteRC("--.---",11,30);
+    }
+    else
+    {
+        LCD.WriteRC(stats->Otime,11,30);
+    }
+    
+
+    LCD.SetFontColor(GRAY);
+    if (stats->Mtime < 5 || stats->Otime<5)
+    {
+        LCD.SetFontColor(GREEN);
+    }
+    LCD.WriteRC("Achievement Unlocked: Make it Quick",15,0);
+    LCD.WriteRC("(Get tagged in under 5 seconds)",16,0);
+    LCD.SetFontColor(GRAY);
+    if (stats->Mwins - stats->Owins >= 10 || stats->Owins - stats->Mwins >= 10)
+    {
+        LCD.SetFontColor(GREEN);
+    }
+    LCD.WriteRC("Achievement Unlocked: Stop the Bleeding",18,0);
+    LCD.WriteRC("(Lead by 10 wins)",19,0);
+    LCD.SetFontColor(GRAY);
+    if (stats->Mwins+stats->Owins >= 50)
+    {
+        LCD.SetFontColor(GREEN);
+    }
+    LCD.WriteRC("Achievement Unlocked: You're still here?",21,0);
+    LCD.WriteRC("(Play over 50 games in one session)",22,0);
+
     exit_button();
 }
 
@@ -325,11 +396,12 @@ void credits()
 
 void instructions()
 {
-    // print instructions
     LCD.Clear();
-    LCD.SetFontScale(1);
+    LCD.SetFontScale(0.5);
     LCD.SetFontColor(WHITE);
-    LCD.WriteAt("WIP",140,111);
+    LCD.Write("\n\n");
+    LCD.Write("Keybinds:\n\nOhio State - WASD to move.\nMichigan - Arrow Keys to move.\n\n\n");
+    LCD.Write("Rules:\n\nTHE Game is a turn-based tag game where each player will be given the opportunity to tag the other.\n\nThe chaser has 20 seconds to tag their opponent.    If the opponent is not tagged within that time, the opponent wins a point.\n\nThe amount of wins and the quickest time tagged by  each player is recorded under 'stats'.\n\n(Also check out the achievements under 'stats'!)");
     exit_button();
 }
 
@@ -338,7 +410,7 @@ void exit_button()
     int x, y;
     FEHIcon::Icon Exit;
     LCD.SetFontScale(1);
-    Exit.SetProperties("X", 306, 10, 12, 12, BLACK, RED);
+    Exit.SetProperties("X", 306, 2, 12, 12, BLACK, RED);
     Exit.Draw();
     LCD.Update();
 
