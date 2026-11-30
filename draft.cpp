@@ -37,6 +37,7 @@ void statsf(statsc *stats);
 void instructions();
 void credits();
 void exit_button();
+void quit();
 
 //-----------------------------------------------------------------------------------------------------------------------------------------
 // MAIN FUNCTION:
@@ -62,11 +63,7 @@ int main()
         if (choice ==0)
         {
             // A closing message is displayed to the screen and the game closes. 
-            LCD.Clear();
-            LCD.SetFontColor(WHITE);
-            LCD.SetFontScale(1);
-            LCD.WriteAt("Thanks for Playing!",48,111);
-            Sleep(3000);
+            quit();
             return(0);
         }
 
@@ -559,7 +556,7 @@ void instructions()
     LCD.Clear();
     LCD.SetFontScale(0.5);
     LCD.SetFontColor(WHITE);
-    LCD.Write("\n\n");
+    LCD.Write("\n");
     LCD.Write("Keybinds:\n\nOhio State - WASD to move.\n\n\nMichigan - Arrow Keys to move.\n\n\n");
     LCD.Write("Rules:\n\nTHE Game is a turn-based tag game where each player will be given the opportunity to tag the other.\n\n\nThe chaser has 20 seconds to tag their opponent.    If the opponent is not tagged within that time, the opponent wins a point.\n\n\nIf the chaser catches the other user before the     time is up, the chaser wins a point.\n\n\nThe amount of wins and the quickest time tagged by  each player is recorded under 'stats'.\n\n\n(Also check out the achievements under 'stats'!)");
 
@@ -598,4 +595,18 @@ void exit_button()
             }
         }
     }
+}
+
+//-----------------------------------------------------------------------------------------------------------------------------------------
+// QUIT FUNCTION:
+//-----------------------------------------------------------------------------------------------------------------------------------------
+
+void quit()
+{
+    // A closing message is printed to the screen. 
+    LCD.Clear();
+    LCD.SetFontColor(WHITE);
+    LCD.SetFontScale(1);
+    LCD.WriteAt("Thanks for Playing!",48,111);
+    Sleep(3000);
 }
