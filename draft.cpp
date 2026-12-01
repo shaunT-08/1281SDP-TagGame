@@ -636,5 +636,5 @@ void GenerateTTUN(int x2, int y2, int r) {
     LCD.FillCircle(x2, y2, r - 2);
     
     // Add the M
-    M.Draw(x2 - 8, y2 - 8);
+    M.Draw(x2 - 8, y2 - 5);
 }
