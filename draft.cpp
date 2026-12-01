@@ -16,6 +16,7 @@
 // -- BONUS: add Music for style points, cross the M out in the Title page
 // Load Images for sprites
 FEHImage Leafs("BuckeyeLeaf.png"); // Reference: https://pngtree.com/freepng/buckeye-weed-clip-art_5903337.html
+FEHImage M("MichiganM.png"); // Reference: https://brand.umich.edu/logos/
 
 // The 'statsc' class type is used to store the number of wins and the fastest time out for each player.
 class statsc
@@ -633,6 +634,7 @@ void GenerateTTUN(int x2, int y2, int r) {
     LCD.DrawCircle(x2, y2, r);
     LCD.SetFontColor(SKYBLUE);
     LCD.FillCircle(x2, y2, r - 2);
+    
     // Add the M
-
+    M.Draw(x2 - 8, y2 - 8);
 }
