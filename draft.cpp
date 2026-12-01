@@ -79,7 +79,7 @@ int main()
         }
         
         // If the user selects 'PLAY'...
-        if (choice ==1)
+        if (choice == 1)
         {
             turn = game(turn, &stats);
         }
@@ -146,7 +146,7 @@ int game(int turn, statsc *stats)
     int x2 = 270, y2 = 110;
 
     // The radius of the circles is defined.
-    CONST int r = 15;
+    CONST int r = 10;
 
     // Lines marking the borders are drawn in the simulator.
     LCD.SetFontColor(WHITE);
