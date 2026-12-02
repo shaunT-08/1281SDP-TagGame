@@ -170,7 +170,7 @@ int game(int turn, statsc *stats)
         
         // Clock Frame
         LCD.SetFontColor(WHITE);
-        LCD.FillRectangle(90, 4, 140, 18);
+        LCD.DrawRectangle(90, 4, 140, 140);
 
         // CLOCK
         // Erase the old time, then write the new time remaining at the top of the screen.
