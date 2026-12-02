@@ -627,6 +627,10 @@ void GenerateOhio(int x1, int y1, int r) {
     LCD.FillCircle(x1 - 4, y1 - 2, 2);
     LCD.FillCircle(x1 + 4, y1 - 2, 2);
 
+    // Brutus Mouth
+    LCD.SetFontColor(RED);
+    LCD.FillRectangle(x1 - 4, y1 + 2, 8, 2);
+
 }
 
 void GenerateTTUN(int x2, int y2, int r) {
