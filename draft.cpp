@@ -578,12 +578,20 @@ void statsf(statsc *stats)
 
 void credits()
 {
-    // print credits
+     // print credits
     LCD.Clear();
     LCD.SetFontScale(1);
+    LCD.SetFontColor(DARKSEAGREEN);
+    LCD.WriteAt("DOOMSDAY GAMES",70,0);
     LCD.SetFontColor(WHITE);
-    LCD.WriteAt("WIP",140,111);
-
+    LCD.SetFontScale(0.5);
+    LCD.WriteAt("Developed by Shaun Thomas and Rowan Downie", 30, 40);
+    LCD.WriteAt("References / Sources:", 30, 80);
+    LCD.WriteAt("- OSU FEH 1281.01 SDP Simulator Tutorials", 30, 100);
+    LCD.WriteAt("- Menu image created using Google's Gemini", 30, 120);
+    LCD.WriteAt("- TBD", 30, 140);
+    LCD.WriteAt("- TBD", 30, 160);
+    
     // The 'exit_button' function is called to give the user the option to return to the menu screen.
     exit_button();
 }
@@ -679,7 +687,7 @@ void GenerateTTUN(int x2, int y2, int r) {
     LCD.FillCircle(x2, y2, r);
     LCD.SetFontColor(WHITE);
     LCD.DrawCircle(x2, y2, r);
-    LCD.SetFontColor(SKYBLUE);
+    LCD.SetFontColor(DARKBLUE);
     LCD.FillCircle(x2, y2, r - 2);
     
     // Add the M
