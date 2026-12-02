@@ -170,28 +170,28 @@ int game(int turn, statsc *stats)
         bool moved = false;
 
         // Ohio movement: W, A, S, D
-        if (Keyboard.isPressed(KEY_W) && (y1 > 11 || clockCollision(x1, y1)))
+        if (Keyboard.isPressed(KEY_W) && (y1 > 11 && !clockCollision(x1, y1 - 2)))
         {
             y1 -= 2;
             if (y1 < 11) y1 = 11;
             moved = true;
         }
 
-        if (Keyboard.isPressed(KEY_A) && (x1 > 11 || clockCollision(x1, y1)))
+        if (Keyboard.isPressed(KEY_A) && (x1 > 11 && !clockCollision(x1 - 2, y1)))
         {
             x1 -= 2;
             if (x1 < 11) x1 = 11;
             moved = true;
         }
 
-        if (Keyboard.isPressed(KEY_D) && (x1 < 308 || clockCollision(x1, y1)))
+        if (Keyboard.isPressed(KEY_D) && (x1 < 308 && !clockCollision(x1 + 2, y1)))
         {
             x1 += 2;
             if (x1 > 308) x1 = 308;
             moved = true;
         }
 
-        if (Keyboard.isPressed(KEY_S) && (y1 < 228 || clockCollision(x1, y1)))
+        if (Keyboard.isPressed(KEY_S) && (y1 < 228 && !clockCollision(x1, y1 + 2)))
         {
             y1 += 2;
             if (y1 > 228) y1 = 228;
@@ -201,28 +201,28 @@ int game(int turn, statsc *stats)
         //MICHIGAN MOVEMENT
         // Arrow Keys
 
-        if (Keyboard.isPressed(KEY_UP) && (y2 > 11 || clockCollision(x2, y2)))
+        if (Keyboard.isPressed(KEY_UP) && (y2 > 11 && !clockCollision(x2, y2 - 2)))
         {
             y2 -= 2;
             if (y2 < 11) y2 = 11;
             moved = true;
         }
 
-        if (Keyboard.isPressed(KEY_LEFT) && (x2 > 11 || clockCollision(x2, y2)))
+        if (Keyboard.isPressed(KEY_LEFT) && (x2 > 11 && !clockCollision(x2 - 2, y2)))
         {
             x2 -= 2;
             if (x2 < 11) x2 = 11;
             moved = true;
         }
 
-        if (Keyboard.isPressed(KEY_RIGHT) && (x2 < 308 || clockCollision(x2, y2)))
+        if (Keyboard.isPressed(KEY_RIGHT) && (x2 < 308 && !clockCollision(x2 + 2, y2)))
         {
             x2 += 2;
             if (x2 > 308) x2 = 308;
             moved = true;
         }
 
-        if (Keyboard.isPressed(KEY_DOWN) && (y2 < 228 || clockCollision(x2, y2)))
+        if (Keyboard.isPressed(KEY_DOWN) && (y2 < 228 && !clockCollision(x2, y2 + 2)))
         {
             y2 += 2;
             if (y2 > 228) y2 = 228;
@@ -692,9 +692,10 @@ void DispClock(float start_time)
 
 bool clockCollision (int x1, int y1)
 {
-    // This function checks to see if the player is in the clock zone.
-    // The function returns true if the player is in the zone and false if not. 
-    if (y1 >= 110 && y1 <= 130 && x1 >= 120 && x1 <= 200)
+    // This function checks to see if a player centred at (x1, y1) would overlap the clock box.
+    // The clock box spans x 120-200 and y 110-140; the zone is expanded by the avatar radius (10).
+    // The function returns true if the player would be in the zone and false if not.
+    if (y1 >= 110 - 10 && y1 <= 140 + 10 && x1 >= 120 - 10 && x1 <= 200 + 10)
     {
         return true;
     }
