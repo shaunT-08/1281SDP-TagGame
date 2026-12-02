@@ -9,6 +9,8 @@
 #include "FEHKeyboard.h"
 #include "FEHSound.h" // For Funsies
 
+using namespace std;
+
 // Tasks for Shaun:
 // -- Generate the Walls
 // -- Collision Mechanics
