@@ -43,6 +43,7 @@ class statsc
 
 // The function prototypes are given here. For an overview of each function, see the function definition section.
 float GameClock(float);
+void DispClock(float);
 int Menu();
 int game(int turn, statsc *stats);
 void statsf(statsc *stats);
@@ -274,132 +275,13 @@ int game(int turn, statsc *stats)
 
             // CLOCK
             // Erase the old time, then write the new time remaining at the top of the screen.
-            float time_remaining = 20.0 - GameClock(start_time);
-            LCD.SetFontColor(BLACK);
-            LCD.FillRectangle(127, 112, 76, 26);
-        
-            // Timer changes color based on the time remaining
-            if (time_remaining < 5.0)
-            {
-            LCD.SetFontColor(RED);
-            }
-            else if (time_remaining < 10.0)
-            {
-            LCD.SetFontColor(YELLOW);
-            }
-            else
-            {
-            LCD.SetFontColor(GREEN);
-            }
-        
-            LCD.WriteAt(time_remaining, 130, 115);
-
+            DispClock(start_time);
 
             GenerateOhio(x1, y1, r);
             GenerateTTUN(x2, y2, r);
 
 
         }
-
-
-       /* if(Keyboard.isPressed(KEY_W))
-        {
-            LCD.SetFontColor(BLACK);
-            LCD.FillCircle(x1, y1, r);
-            if (12 < y1) 
-            {
-                y1-=2;
-            }
-
-            GenerateOhio(x1, y1, r);
-        }
-
-        if(Keyboard.isPressed(KEY_A))
-        {
-            LCD.SetFontColor(BLACK);
-            LCD.FillCircle(x1, y1, r);
-            if (12 < x1) 
-            {
-                x1-=2;
-            }
-            
-            GenerateOhio(x1, y1, r);
-        }
-
-        if(Keyboard.isPressed(KEY_D))
-        {
-            LCD.SetFontColor(BLACK);
-            LCD.FillCircle(x1, y1, r);
-            if (308 > x1) 
-            {
-                x1+=2;
-            }
-            
-            GenerateOhio(x1, y1, r);
-        }
-
-        if(Keyboard.isPressed(KEY_S))
-        {
-            LCD.SetFontColor(BLACK);
-            LCD.FillCircle(x1, y1, r);
-            if (228 > y1) 
-            {
-                y1+=2;
-            }
-            
-            GenerateOhio(x1, y1, r);
-        }
-
-        // MICHIGAN MOVEMENT
-        // The program waits until the UP,LEFT,DOWN, or RIGHT key is pressed and moves the avatar accordingly.
-        // The 'if' statements in the middle of the movement mechanic set the borders of the game.
-        if(Keyboard.isPressed(KEY_UP))
-        {
-            LCD.SetFontColor(BLACK);
-            LCD.FillCircle(x2, y2, r);
-            if (12 < y2) 
-            {
-                y2-=2;
-            }
-            
-            GenerateTTUN(x2, y2, r);
-        }
-
-        if(Keyboard.isPressed(KEY_LEFT))
-        {
-            LCD.SetFontColor(BLACK);
-            LCD.FillCircle(x2, y2, r);
-            if (12 < x2) 
-            {
-                x2-=2;
-            }
-
-            GenerateTTUN(x2, y2, r);
-        }
-        
-        if(Keyboard.isPressed(KEY_RIGHT))
-        {
-            LCD.SetFontColor(BLACK);
-            LCD.FillCircle(x2, y2, r);
-            if (308 > x2) 
-            {
-                x2+=2;
-            }
-
-            GenerateTTUN(x2, y2, r);
-        }
-
-        if(Keyboard.isPressed(KEY_DOWN))
-    {
-        LCD.SetFontColor(BLACK);
-        LCD.FillCircle(x2, y2, r);
-        if (228 > y2) 
-        {
-            y2+=2;
-        }
-        
-        GenerateTTUN(x2, y2, r);
-    } */
 
         // The 'GameClock' function takes the variable 'start_time' as an input and returns the amount of elapsed time for a round.
         float timeAlive = GameClock(start_time);
@@ -797,4 +679,31 @@ void GenerateTTUN(int x2, int y2, int r) {
     
     // Add the M
     M.Draw(x2 - 7, y2 - 5);
+}
+
+//-----------------------------------------------------------------------------------------------------------------------------------------
+// CLOCK DISPLAY FUNCTION:
+//-----------------------------------------------------------------------------------------------------------------------------------------
+
+void DispClock(float start_time)
+{
+    float time_remaining = 20.0 - GameClock(start_time);
+            LCD.SetFontColor(BLACK);
+            LCD.FillRectangle(127, 112, 76, 26);
+        
+            // Timer changes color based on the time remaining
+            if (time_remaining < 5.0)
+            {
+            LCD.SetFontColor(RED);
+            }
+            else if (time_remaining < 10.0)
+            {
+            LCD.SetFontColor(YELLOW);
+            }
+            else
+            {
+            LCD.SetFontColor(GREEN);
+            }
+        
+            LCD.WriteAt(time_remaining, 130, 115);
 }
