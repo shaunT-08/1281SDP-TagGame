@@ -308,7 +308,7 @@ int game(int turn, statsc *stats)
         if ((dx * dx) + (dy * dy) <= (2 * r) * (2 * r))
         {
             // A 'game over' message is printed to the screen.
-            LCD.SetFontColor(RED);
+            LCD.SetFontColor(WHITE);
             LCD.SetFontScale(1);
             LCD.WriteAt("TAGGED!", 120, 60);
             LCD.Update();
