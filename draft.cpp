@@ -314,7 +314,7 @@ int game(int turn, statsc *stats)
             // A 'game over' message is printed to the screen.
             LCD.SetFontColor(WHITE);
             LCD.SetFontScale(1);
-            LCD.WriteAt("TAGGED!", 80, 110);
+            LCD.WriteAt("TAGGED!", 120, 60);
             LCD.Update();
             Sleep(2.0);
             
