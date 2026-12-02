@@ -623,7 +623,7 @@ void GenerateOhio(int x1, int y1, int r) {
     LCD.FillCircle(x1, y1, r - 2);
     
     // Adding the Buckeye Leaf
-    Brutus.Draw(x1 - 8, y1 - 8);
+    Brutus.Draw(x1 - 10, y1 - 10);
 }
 
 void GenerateTTUN(int x2, int y2, int r) {
