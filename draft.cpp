@@ -167,6 +167,14 @@ int game(int turn, statsc *stats)
     LCD.SetFontColor(WHITE);
     LCD.DrawRectangle(140, 30, 40, 20);
 
+    // Display the time remaining in the round
+    float time_remaining = 20.0 - GameClock(start_time);
+    LCD.SetFontColor(WHITE);
+    LCD.WriteAt("Time Remaining: ", 140, 30);
+    LCD.WriteAt(time_remaining, 180, 30);
+
+    LCD.Update();
+
     // The following 'while' structure is the heart of the game.
     // This structure allows for character movement, records when a player istagged, and sets the time limit.
     while (true) {
