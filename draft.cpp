@@ -169,7 +169,7 @@ int game(int turn, statsc *stats)
     start_time = TimeNow();
 
     // The following 'while' structure is the heart of the game.
-    // This structure allows for character movement, records when a player istagged, and sets the time limit.
+    // This structure allows for character movement, records when a player is tagged, and sets the time limit.
     while (true) {
 
         // CLOCK
@@ -314,7 +314,7 @@ int game(int turn, statsc *stats)
             // A 'game over' message is printed to the screen.
             LCD.SetFontColor(WHITE);
             LCD.SetFontScale(1);
-            LCD.WriteAt("TAGGED!", 120, 110);
+            LCD.WriteAt("TAGGED!", 80, 110);
             LCD.Update();
             Sleep(2.0);
             
@@ -668,7 +668,7 @@ void DispClock(float start_time)
             
     
     LCD.SetFontColor(BLACK);
-    LCD.FillRectangle(126, 111, 79, 29);
+    LCD.FillRectangle(126, 111, 78, 28);
         
         // Timer changes color based on the time remaining
         if (time_remaining < 5.0)
