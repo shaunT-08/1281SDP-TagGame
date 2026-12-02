@@ -622,8 +622,11 @@ void GenerateOhio(int x1, int y1, int r) {
     LCD.SetFontColor(TAN);
     LCD.FillCircle(x1, y1, r - 2);
     
-    // Adding the Buckeye Leaf
-    Brutus.Draw(x1 - 11, y1 - 8);
+    // Brutus Eyes
+    LCD.SetFontColor(BLACK);
+    LCD.FillCircle(x1 - 4, y1 - 2, 2);
+    LCD.FillCircle(x1 + 4, y1 - 2, 2);
+
 }
 
 void GenerateTTUN(int x2, int y2, int r) {
