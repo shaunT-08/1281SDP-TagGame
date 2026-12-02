@@ -73,11 +73,7 @@ int main()
         if (choice ==0)
         {
             // A closing message is displayed to the screen and the game closes.
-            LCD.Clear();
-            LCD.SetFontColor(WHITE);
-            LCD.SetFontScale(1);
-            LCD.WriteAt("Thanks for Playing!",48,111);
-            Sleep(3000);
+            quit();
             return(0);
         }
         
@@ -583,6 +579,20 @@ void instructions()
 
     // The 'exit_button' function is called to give the user the option to return to the menu screen.
     exit_button();
+}
+
+//-----------------------------------------------------------------------------------------------------------------------------------------
+// QUIT FUNCTION:
+//-----------------------------------------------------------------------------------------------------------------------------------------
+
+void quit()
+{
+    // A closing message is printed to the screen. 
+    LCD.Clear();
+    LCD.SetFontColor(WHITE);
+    LCD.SetFontScale(1);
+    LCD.WriteAt("Thanks for Playing!",48,111);
+    Sleep(3000);
 }
 
 //-----------------------------------------------------------------------------------------------------------------------------------------
