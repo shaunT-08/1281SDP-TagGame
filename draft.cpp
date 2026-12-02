@@ -165,7 +165,7 @@ int game(int turn, statsc *stats)
 
     // Clock feature is a rectangle that drawn in the center of the screen.
     LCD.SetFontColor(WHITE);
-    LCD.DrawRectangle(140, 140, 40, 20);
+    LCD.DrawRectangle(140, 100, 40, 20);
 
     // The following 'while' structure is the heart of the game.
     // This structure allows for character movement, records when a player istagged, and sets the time limit.
