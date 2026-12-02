@@ -168,12 +168,17 @@ int game(int turn, statsc *stats)
     // This structure allows for character movement, records when a player istagged, and sets the time limit.
     while (true) {
         
+        // Clock Frame
+        LCD.SetFontColor(WHITE);
+        LCD.FillRectangle(90, 4, 140, 18);
+
         // CLOCK
         // Erase the old time, then write the new time remaining at the top of the screen.
         float time_remaining = 20.0 - GameClock(start_time);
         LCD.SetFontColor(BLACK);
         LCD.FillRectangle(90, 4, 140, 18);
         
+        // Timer changes color based on the time remaining
         if (time_remaining < 5.0)
         {
             LCD.SetFontColor(RED);
