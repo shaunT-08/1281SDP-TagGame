@@ -69,6 +69,8 @@ int main()
     // The main 'while' loop runs indefinitely until the user selects 'quit'.
     while(true)
     {
+        choice = Menu();
+
         switch (choice) 
         {
             case 0: quit(); return 0;
