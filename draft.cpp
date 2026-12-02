@@ -157,52 +157,60 @@ int game(int turn, statsc *stats)
         bool moved = false;
 
         // Ohio movement: W, A, S, D
-        if (Keyboard.isPressed(KEY_W) && y1 > 12)
+        if (Keyboard.isPressed(KEY_W) && y1 > 11)
         {
             y1 -= 2;
+            if (y1 < 11) y1 = 11;
             moved = true;
         }
 
-        if (Keyboard.isPressed(KEY_A) && x1 > 12)
+        if (Keyboard.isPressed(KEY_A) && x1 > 11)
         {
             x1 -= 2;
+            if (x1 < 11) x1 = 11;
             moved = true;
         }
 
         if (Keyboard.isPressed(KEY_D) && x1 < 308)
         {
             x1 += 2;
+            if (x1 > 308) x1 = 308;
             moved = true;
         }
 
         if (Keyboard.isPressed(KEY_S) && y1 < 228)
         {
             y1 += 2;
+            if (y1 > 228) y1 = 228;
             moved = true;
         }
 
         // Michigan movement: arrow keys
-        if (Keyboard.isPressed(KEY_UP) && y2 > 12)
+        if (Keyboard.isPressed(KEY_UP) && y2 > 11)
         {
             y2 -= 2;
+            if (y2 < 11) y2 = 11;
             moved = true;
         }
 
-        if (Keyboard.isPressed(KEY_LEFT) && x2 > 12)
+        if (Keyboard.isPressed(KEY_LEFT) && x2 > 11)
         {
             x2 -= 2;
+            if (x2 < 11) x2 = 11;
             moved = true;
         }
 
         if (Keyboard.isPressed(KEY_RIGHT) && x2 < 308)
         {
             x2 += 2;
+            if (x2 > 308) x2 = 308;
             moved = true;
         }
 
         if (Keyboard.isPressed(KEY_DOWN) && y2 < 228)
         {
             y2 += 2;
+            if (y2 > 228) y2 = 228;
             moved = true;
         }
 
