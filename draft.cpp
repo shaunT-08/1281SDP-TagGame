@@ -538,7 +538,7 @@ void instructions()
     LCD.SetFontColor(WHITE);
     LCD.Write("\n\n");
     LCD.Write("Keybinds:\n\nOhio State - WASD to move.\n\n\nMichigan - Arrow Keys to move.\n\n\n");
-    LCD.Write("Rules:\n\nTHE Game is a turn-based tag game where each player will be given the opportunity to tag the other.\n\n\nThe chaser has 20 seconds to tag their opponent. If the opponent is not tagged within that time, the   opponent wins a point.\n\n\nIf the chaser catches the other user before the    time is up, the chaser wins a point.\n\n\nThe amount of wins and the quickest time tagged by  each player is recorded under 'stats'.\n\n\n(Also check out the achievements under 'stats'!)");
+    LCD.Write("Rules:\n\nTHE Game is a turn-based tag game where each player will be given the opportunity to tag the other.\n\n\nThe chaser has 20 seconds to tag their opponent. If the opponent is not tagged within that time, the    opponent wins a point.\n\n\nIf the chaser catches the other user before the     time is up, the chaser wins a point.\n\n\nThe amount of wins and the quickest time tagged by  each player is recorded under 'stats'.\n\n\n(Also check out the achievements under 'stats'!)");
 
     // The 'exit_button' function is called to give the user the option to return to the menu screen.
     exit_button();
