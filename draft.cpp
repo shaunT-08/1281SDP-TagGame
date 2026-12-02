@@ -312,7 +312,7 @@ int game(int turn, statsc *stats)
         if ((dx * dx) + (dy * dy) <= (2 * r) * (2 * r))
         {
             // A 'game over' message is printed to the screen.
-            LCD.SetFontColor(WHITE);
+            LCD.SetFontColor(RED);
             LCD.SetFontScale(1);
             LCD.WriteAt("TAGGED!", 120, 60);
             LCD.Update();
@@ -664,11 +664,11 @@ void DispClock(float start_time)
     float time_remaining = 20.0 - GameClock(start_time);
 
     LCD.SetFontColor(WHITE);
-    LCD.DrawRectangle(125, 110, 80, 30);
+    LCD.DrawRectangle(120, 110, 80, 30);
             
     
     LCD.SetFontColor(BLACK);
-    LCD.FillRectangle(126, 111, 78, 28);
+    LCD.FillRectangle(121, 111, 78, 28);
         
         // Timer changes color based on the time remaining
         if (time_remaining < 5.0)
