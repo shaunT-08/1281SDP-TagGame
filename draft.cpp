@@ -17,7 +17,6 @@ using namespace std;
 // -- Make the sprites more complex (PROGRESSING)
 // -- BONUS: add Music for style points, cross the M out in the Title page
 // Load Images for sprites
-FEHImage Brutus("Brutus.png"); // Reference: https://www.slagledesign.com/blog/ohio-state-university-brutus-concept
 FEHImage M("MichiganM.png"); // Reference: https://brand.umich.edu/logos/
 
 // The 'statsc' class type is used to store the number of wins and the fastest time out for each player.
@@ -519,9 +518,11 @@ void credits()
     LCD.WriteAt("Developed by Shaun Thomas and Rowan Downie", 30, 40);
     LCD.WriteAt("References / Sources:", 30, 80);
     LCD.WriteAt("- OSU FEH 1281.01 SDP Simulator Tutorials", 30, 100);
-    LCD.WriteAt("- Menu image created using Google's Gemini", 30, 120);
-    LCD.WriteAt("- TBD", 30, 140);
-    LCD.WriteAt("- TBD", 30, 160);
+    LCD.WriteAt("- VSCode native copilot", 30, 120);
+    LCD.WriteAt("- Field image hand-drawn using Pixilart.com", 30, 140);
+    LCD.WriteAt("- Menu image created using Google's Gemini", 30, 160);
+    LCD.WriteAt("- Michigan M sourced from:", 30, 180);
+    LCD.WriteAt("  https://brand.umich.edu/logos/", 30, 190);
     
     // The 'exit_button' function is called to give the user the option to return to the menu screen.
     exit_button();
