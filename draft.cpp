@@ -15,7 +15,7 @@
 // -- Make the sprites more complex (PROGRESSING)
 // -- BONUS: add Music for style points, cross the M out in the Title page
 // Load Images for sprites
-FEHImage Leafs("BuckeyeLeaf.png"); // Reference: https://pngtree.com/freepng/buckeye-weed-clip-art_5903337.html
+FEHImage Brutus("Brutus.png"); // Reference: https://www.slagledesign.com/blog/ohio-state-university-brutus-concept
 FEHImage M("MichiganM.png"); // Reference: https://brand.umich.edu/logos/
 
 // The 'statsc' class type is used to store the number of wins and the fastest time out for each player.
@@ -623,7 +623,7 @@ void GenerateOhio(int x1, int y1, int r) {
     LCD.FillCircle(x1, y1, r - 2);
     
     // Adding the Buckeye Leaf
-    Leafs.Draw(x1 - 8, y1 - 8);
+    Brutus.Draw(x1 - 8, y1 - 8);
 }
 
 void GenerateTTUN(int x2, int y2, int r) {
