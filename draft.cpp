@@ -391,7 +391,7 @@ int Menu()
     LCD.SetFontScale(1);
 
     // An image is called as a background for the menu screen.
-    FEHImage helmets("OhioState.png");
+    FEHImage helmets("stadium.png");
     helmets.Draw(0, 0);
 
     // 'PLAY' button is created.
