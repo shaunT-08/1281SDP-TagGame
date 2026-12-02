@@ -155,7 +155,7 @@ int game(int turn, statsc *stats)
     LCD.SetFontColor(WHITE);
     LCD.DrawHorizontalLine( 0, 1, 319 );
     LCD.DrawHorizontalLine( 239, 1, 319 );
-    LCD.DrawVerticalLine(1, 1, 239);
+    LCD.DrawVerticalLine(0, 1, 239);
     LCD.DrawVerticalLine(319, 1, 239);
 
     // The players' characters are drawn in the simulator (WITH NEW FUNCTIONS).
@@ -204,7 +204,7 @@ int game(int turn, statsc *stats)
         {
             LCD.SetFontColor(BLACK);
             LCD.FillCircle(x1, y1, r);
-            if (12 < y1) 
+            if (11 < y1) 
             {
                 y1-=2;
             }
@@ -216,7 +216,7 @@ int game(int turn, statsc *stats)
         {
             LCD.SetFontColor(BLACK);
             LCD.FillCircle(x1, y1, r);
-            if (12 < x1) 
+            if (11 < x1) 
             {
                 x1-=2;
             }
