@@ -8,7 +8,7 @@
 #include "FEHUtility.h"
 #include "FEHKeyboard.h"
 #include "FEHSound.h" // For Funsies
-    
+
 // Tasks for Shaun:
 // -- Generate the Walls
 // -- Collision Mechanics
