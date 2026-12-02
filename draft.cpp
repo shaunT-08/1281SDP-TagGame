@@ -46,6 +46,7 @@ class statsc
 // The function prototypes are given here. For an overview of each function, see the function definition section.
 float GameClock(float);
 void DispClock(float);
+bool clockCollision (int x1, int y1);
 int Menu();
 int game(int turn, statsc *stats);
 void statsf(statsc *stats);
@@ -169,28 +170,28 @@ int game(int turn, statsc *stats)
         bool moved = false;
 
         // Ohio movement: W, A, S, D
-        if (Keyboard.isPressed(KEY_W) && y1 > 11)
+        if (Keyboard.isPressed(KEY_W) && (y1 > 11 || clockCollision(x1, y1)))
         {
             y1 -= 2;
             if (y1 < 11) y1 = 11;
             moved = true;
         }
 
-        if (Keyboard.isPressed(KEY_A) && x1 > 11)
+        if (Keyboard.isPressed(KEY_A) && (x1 > 11 || clockCollision(x1, y1)))
         {
             x1 -= 2;
             if (x1 < 11) x1 = 11;
             moved = true;
         }
 
-        if (Keyboard.isPressed(KEY_D) && x1 < 308)
+        if (Keyboard.isPressed(KEY_D) && (x1 < 308 || clockCollision(x1, y1)))
         {
             x1 += 2;
             if (x1 > 308) x1 = 308;
             moved = true;
         }
 
-        if (Keyboard.isPressed(KEY_S) && y1 < 228)
+        if (Keyboard.isPressed(KEY_S) && (y1 < 228 || clockCollision(x1, y1)))
         {
             y1 += 2;
             if (y1 > 228) y1 = 228;
@@ -200,28 +201,28 @@ int game(int turn, statsc *stats)
         //MICHIGAN MOVEMENT
         // Arrow Keys
 
-        if (Keyboard.isPressed(KEY_UP) && y2 > 11)
+        if (Keyboard.isPressed(KEY_UP) && (y2 > 11 || clockCollision(x2, y2)))
         {
             y2 -= 2;
             if (y2 < 11) y2 = 11;
             moved = true;
         }
 
-        if (Keyboard.isPressed(KEY_LEFT) && x2 > 11)
+        if (Keyboard.isPressed(KEY_LEFT) && (x2 > 11 || clockCollision(x2, y2)))
         {
             x2 -= 2;
             if (x2 < 11) x2 = 11;
             moved = true;
         }
 
-        if (Keyboard.isPressed(KEY_RIGHT) && x2 < 308)
+        if (Keyboard.isPressed(KEY_RIGHT) && (x2 < 308 || clockCollision(x2, y2)))
         {
             x2 += 2;
             if (x2 > 308) x2 = 308;
             moved = true;
         }
 
-        if (Keyboard.isPressed(KEY_DOWN) && y2 < 228)
+        if (Keyboard.isPressed(KEY_DOWN) && (y2 < 228 || clockCollision(x2, y2)))
         {
             y2 += 2;
             if (y2 > 228) y2 = 228;
@@ -683,4 +684,22 @@ void DispClock(float start_time)
     }
         
     LCD.WriteAt(time_remaining, 125, 115);
+}
+
+//-----------------------------------------------------------------------------------------------------------------------------------------
+// (SHAUN) CLOCK COLLISION FUNCTION:
+//-----------------------------------------------------------------------------------------------------------------------------------------
+
+bool clockCollision (int x1, int y1)
+{
+    // This function checks to see if the player is in the clock zone.
+    // The function returns true if the player is in the zone and false if not. 
+    if (y1 >= 110 && y1 <= 130 && x1 >= 120 && x1 <= 200)
+    {
+        return true;
+    }
+    else
+    {
+        return false;
+    }
 }
