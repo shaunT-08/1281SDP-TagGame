@@ -167,16 +167,15 @@ int game(int turn, statsc *stats)
     // This structure allows for character movement, records when a player istagged, and sets the time limit.
     while (true) {
         
-        // Clock feature is a rectangle that drawn in the center of the screen.
-        LCD.SetFontColor(WHITE);
-        LCD.DrawRectangle(140, 30, 40, 20);
-
-        // Display the time remaining in the round
+        // CLOCK
+        // Erase the old time, then write the new time remaining at the top of the screen.
         float time_remaining = 20.0 - GameClock(start_time);
+        LCD.SetFontColor(BLACK);
+        LCD.FillRectangle(90, 4, 140, 18);
         LCD.SetFontColor(WHITE);
-        LCD.WriteAt("Time Remaining: ", 140, 30);
-        LCD.WriteAt(time_remaining, 180, 30);
-
+        LCD.WriteAt("Time:", 90, 4);
+        LCD.WriteAt(time_remaining, 160, 4);
+        
         // OHIO MOVEMENT
         // The program waits until W,A,S, or D is pressed and moves the avatar accordingly.
         // The 'if' statements in the middle of the movement mechanic set the borders of the game.
