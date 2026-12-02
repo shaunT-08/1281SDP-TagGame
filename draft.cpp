@@ -238,9 +238,9 @@ int game(int turn, statsc *stats)
             field.Draw(0, 0);
 
             LCD.SetFontColor(WHITE);
-            LCD.DrawHorizontalLine(1, 1, 319);
+            LCD.DrawHorizontalLine(0, 1, 319);
             LCD.DrawHorizontalLine(239, 1, 319);
-            LCD.DrawVerticalLine(1, 1, 239);
+            LCD.DrawVerticalLine(0, 1, 239);
             LCD.DrawVerticalLine(319, 1, 239);
 
             // CLOCK
