@@ -176,7 +176,7 @@ int game(int turn, statsc *stats)
         // Erase the old time, then write the new time remaining at the top of the screen.
         float time_remaining = 20.0 - GameClock(start_time);
         LCD.SetFontColor(BLACK);
-        LCD.FillRectangle(90, 4, 135, 13);
+        LCD.FillRectangle(127, 112, 76, 26);
         
         // Timer changes color based on the time remaining
         if (time_remaining < 5.0)
@@ -192,7 +192,7 @@ int game(int turn, statsc *stats)
             LCD.SetFontColor(GREEN);
         }
         
-        LCD.WriteAt(time_remaining, 160, 4);
+        LCD.WriteAt(time_remaining, 129, 110);
 
         // OHIO MOVEMENT
         // The program waits until W,A,S, or D is pressed and moves the avatar accordingly.
