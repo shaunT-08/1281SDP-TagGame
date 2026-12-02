@@ -171,40 +171,14 @@ int game(int turn, statsc *stats)
     // The following 'while' structure is the heart of the game.
     // This structure allows for character movement, records when a player istagged, and sets the time limit.
     while (true) {
-        
-        // Clock Frame
-        LCD.SetFontColor(WHITE);
-        LCD.DrawRectangle(125, 110, 80, 30);
 
         // CLOCK
-        // Erase the old time, then write the new time remaining at the top of the screen.
-        float time_remaining = 20.0 - GameClock(start_time);
-        LCD.SetFontColor(BLACK);
-        LCD.FillRectangle(127, 112, 76, 26);
-        
-        // Timer changes color based on the time remaining
-        if (time_remaining < 5.0)
-        {
-            LCD.SetFontColor(RED);
-        }
-        else if (time_remaining < 10.0)
-        {
-            LCD.SetFontColor(YELLOW);
-        }
-        else
-        {
-            LCD.SetFontColor(GREEN);
-        }
-        
-        LCD.WriteAt(time_remaining, 130, 115);
+        DispClock(start_time);
 
         // OHIO MOVEMENT
         // The program waits until W,A,S, or D is pressed and moves the avatar accordingly.
         // The 'if' statements in the middle of the movement mechanic set the borders of the game.
-
-
-
-         bool moved = false;
+        bool moved = false;
 
         // Ohio movement: W, A, S, D
         if (Keyboard.isPressed(KEY_W) && y1 > 12)
@@ -688,22 +662,27 @@ void GenerateTTUN(int x2, int y2, int r) {
 void DispClock(float start_time)
 {
     float time_remaining = 20.0 - GameClock(start_time);
-            LCD.SetFontColor(BLACK);
-            LCD.FillRectangle(127, 112, 76, 26);
+
+    LCD.SetFontColor(WHITE);
+    LCD.DrawRectangle(125, 110, 80, 30);
+            
+    
+    LCD.SetFontColor(BLACK);
+    LCD.FillRectangle(126, 111, 79, 29);
         
-            // Timer changes color based on the time remaining
-            if (time_remaining < 5.0)
-            {
-            LCD.SetFontColor(RED);
-            }
-            else if (time_remaining < 10.0)
-            {
-            LCD.SetFontColor(YELLOW);
-            }
-            else
-            {
-            LCD.SetFontColor(GREEN);
-            }
+        // Timer changes color based on the time remaining
+        if (time_remaining < 5.0)
+        {
+        LCD.SetFontColor(RED);
+        }
+        else if (time_remaining < 10.0)
+        {
+        LCD.SetFontColor(YELLOW);
+        }
+        else
+        {
+        LCD.SetFontColor(GREEN);
+        }
         
-            LCD.WriteAt(time_remaining, 130, 115);
+        LCD.WriteAt(time_remaining, 130, 115);
 }
