@@ -192,7 +192,7 @@ int game(int turn, statsc *stats)
             LCD.SetFontColor(GREEN);
         }
         
-        LCD.WriteAt(time_remaining, 129, 110);
+        LCD.WriteAt(time_remaining, 126, 107);
 
         // OHIO MOVEMENT
         // The program waits until W,A,S, or D is pressed and moves the avatar accordingly.
