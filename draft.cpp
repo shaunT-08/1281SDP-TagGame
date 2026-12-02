@@ -243,10 +243,6 @@ int game(int turn, statsc *stats)
             LCD.DrawVerticalLine(1, 1, 239);
             LCD.DrawVerticalLine(319, 1, 239);
 
-            // Clock Frame
-            LCD.SetFontColor(WHITE);
-            LCD.DrawRectangle(125, 110, 80, 30);
-
             // CLOCK
             // Erase the old time, then write the new time remaining at the top of the screen.
             DispClock(start_time);
@@ -684,5 +680,5 @@ void DispClock(float start_time)
         LCD.SetFontColor(GREEN);
         }
         
-        LCD.WriteAt(time_remaining, 130, 115);
+        LCD.WriteAt(time_remaining, 125, 115);
 }
