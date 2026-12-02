@@ -153,7 +153,7 @@ int game(int turn, statsc *stats)
 
     // Lines marking the borders are drawn in the simulator.
     LCD.SetFontColor(WHITE);
-    LCD.DrawHorizontalLine( 1, 1, 319 );
+    LCD.DrawHorizontalLine( 0, 1, 319 );
     LCD.DrawHorizontalLine( 239, 1, 319 );
     LCD.DrawVerticalLine(1, 1, 239);
     LCD.DrawVerticalLine(319, 1, 239);
