@@ -69,46 +69,21 @@ int main()
     // The main 'while' loop runs indefinitely until the user selects 'quit'.
     while(true)
     {
-        // The user's menu selection is saved to 'choice'.
-        choice = Menu();
-        // If the user selects 'QUIT'...
-        if (choice ==0)
+        switch (choice) 
         {
-            // A closing message is displayed to the screen and the game closes.
-            quit();
-            return(0);
-        }
-        
-        // If the user selects 'PLAY'...
-        if (choice == 1)
-        {
-            turn = game(turn, &stats);
-        }
-
-        // If the user selects 'STATS'...
-        if (choice ==2)
-        {
-            statsf(&stats);
-        }
-    
-        // If the user selects 'How To Play'...
-        if (choice ==3)
-        {
-            instructions();
-        }
-        
-        // If the user selects 'Credits'...
-        if (choice ==4)
-        {
-            credits();
-        }
+            case 0: quit(); return 0;
+            case 1: turn = game(turn, &stats); break;
+            case 2: statsf(&stats); break;
+            case 3: instructions(); break;
+            case 4: credits(); break;
+        }   
     }
-
 }
-
 //-----------------------------------------------------------------------------------------------------------------------------------------
 // FUNCTION DEFINITIONS:
 //-----------------------------------------------------------------------------------------------------------------------------------------
+
+
 //-----------------------------------------------------------------------------------------------------------------------------------------
 // MAIN GAME FUNCTION:
 //-----------------------------------------------------------------------------------------------------------------------------------------
@@ -234,7 +209,6 @@ int game(int turn, statsc *stats)
         {
             LCD.Clear();
 
-            FEHImage field("Playingfield.png");
             field.Draw(0, 0);
 
             LCD.SetFontColor(WHITE);
@@ -249,8 +223,6 @@ int game(int turn, statsc *stats)
 
             GenerateOhio(x1, y1, r);
             GenerateTTUN(x2, y2, r);
-
-
         }
 
         // The 'GameClock' function takes the variable 'start_time' as an input and returns the amount of elapsed time for a round.
@@ -564,7 +536,7 @@ void instructions()
     LCD.SetFontColor(WHITE);
     LCD.Write("\n\n");
     LCD.Write("Keybinds:\n\nOhio State - WASD to move.\n\n\nMichigan - Arrow Keys to move.\n\n\n");
-    LCD.Write("Rules:\n\nTHE Game is a turn-based tag game where each player will be given the opportunity to tag the other.\n\n\nThe chaser has 20 seconds to tag their opponent. If the opponent is not tagged within that time, the opponent wins a point.\n\n\nIf the chaser catches the other user before the time is up, the chaser wins a point.\n\n\nThe amount of wins and the quickest time tagged by each player is recorded under 'stats'.\n\n\n(Also check out the achievements under 'stats'!)");
+    LCD.Write("Rules:\n\nTHE Game is a turn-based tag game where each player will be given the opportunity to tag the other.\n\n\nThe chaser has 20 seconds to tag their opponent. If the opponent is not tagged within that time, the   opponent wins a point.\n\n\nIf the chaser catches the other user before the    time is up, the chaser wins a point.\n\n\nThe amount of wins and the quickest time tagged by  each player is recorded under 'stats'.\n\n\n(Also check out the achievements under 'stats'!)");
 
     // The 'exit_button' function is called to give the user the option to return to the menu screen.
     exit_button();
