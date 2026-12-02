@@ -200,7 +200,80 @@ int game(int turn, statsc *stats)
         // OHIO MOVEMENT
         // The program waits until W,A,S, or D is pressed and moves the avatar accordingly.
         // The 'if' statements in the middle of the movement mechanic set the borders of the game.
-        if(Keyboard.isPressed(KEY_W))
+
+
+
+         bool moved = false;
+
+        // Ohio movement: W, A, S, D
+        if (Keyboard.isPressed(KEY_W) && y1 > 12)
+        {
+            y1 -= 2;
+            moved = true;
+        }
+
+        if (Keyboard.isPressed(KEY_A) && x1 > 12)
+        {
+            x1 -= 2;
+            moved = true;
+        }
+
+        if (Keyboard.isPressed(KEY_D) && x1 < 308)
+        {
+            x1 += 2;
+            moved = true;
+        }
+
+        if (Keyboard.isPressed(KEY_S) && y1 < 228)
+        {
+            y1 += 2;
+            moved = true;
+        }
+
+        // Michigan movement: arrow keys
+        if (Keyboard.isPressed(KEY_UP) && y2 > 12)
+        {
+            y2 -= 2;
+            moved = true;
+        }
+
+        if (Keyboard.isPressed(KEY_LEFT) && x2 > 12)
+        {
+            x2 -= 2;
+            moved = true;
+        }
+
+        if (Keyboard.isPressed(KEY_RIGHT) && x2 < 308)
+        {
+            x2 += 2;
+            moved = true;
+        }
+
+        if (Keyboard.isPressed(KEY_DOWN) && y2 < 228)
+        {
+            y2 += 2;
+            moved = true;
+        }
+
+        if (moved)
+        {
+            LCD.Clear();
+
+            FEHImage field("Playingfield.png");
+            field.Draw(0, 0);
+
+            LCD.SetFontColor(WHITE);
+            LCD.DrawHorizontalLine(1, 1, 319);
+            LCD.DrawHorizontalLine(239, 1, 319);
+            LCD.DrawVerticalLine(1, 1, 239);
+            LCD.DrawVerticalLine(319, 1, 239);
+
+            GenerateOhio(x1, y1, r);
+            GenerateTTUN(x2, y2, r);
+        }
+
+
+       /* if(Keyboard.isPressed(KEY_W))
         {
             LCD.SetFontColor(BLACK);
             LCD.FillCircle(x1, y1, r);
@@ -297,7 +370,7 @@ int game(int turn, statsc *stats)
         }
         
         GenerateTTUN(x2, y2, r);
-    }
+    } */
 
         // The 'GameClock' function takes the variable 'start_time' as an input and returns the amount of elapsed time for a round.
         float timeAlive = GameClock(start_time);
