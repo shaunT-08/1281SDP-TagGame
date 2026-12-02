@@ -49,6 +49,7 @@ void statsf(statsc *stats);
 void instructions();
 void credits();
 void exit_button();
+void quit();
 void GenerateOhio(int x1, int y1, int r);
 void GenerateTTUN(int x2, int y2, int r);
 //-----------------------------------------------------------------------------------------------------------------------------------------
