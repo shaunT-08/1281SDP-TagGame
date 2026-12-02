@@ -204,7 +204,7 @@ int game(int turn, statsc *stats)
         {
             LCD.SetFontColor(BLACK);
             LCD.FillCircle(x1, y1, r);
-            if (11 < y1) 
+            if (12 < y1) 
             {
                 y1-=2;
             }
@@ -216,7 +216,7 @@ int game(int turn, statsc *stats)
         {
             LCD.SetFontColor(BLACK);
             LCD.FillCircle(x1, y1, r);
-            if (11 < x1) 
+            if (12 < x1) 
             {
                 x1-=2;
             }
