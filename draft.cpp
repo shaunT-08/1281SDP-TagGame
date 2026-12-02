@@ -173,10 +173,22 @@ int game(int turn, statsc *stats)
         float time_remaining = 20.0 - GameClock(start_time);
         LCD.SetFontColor(BLACK);
         LCD.FillRectangle(90, 4, 140, 18);
-        LCD.SetFontColor(WHITE);
-        LCD.WriteAt("Time:", 90, 4);
-        LCD.WriteAt(time_remaining, 160, 4);
         
+        if (time_remaining < 5.0)
+        {
+            LCD.SetFontColor(RED);
+        }
+        else if (time_remaining < 10.0)
+        {
+            LCD.SetFontColor(YELLOW);
+        }
+        else
+        {
+            LCD.SetFontColor(GREEN);
+        }
+        
+        LCD.WriteAt(time_remaining, 160, 4);
+
         // OHIO MOVEMENT
         // The program waits until W,A,S, or D is pressed and moves the avatar accordingly.
         // The 'if' statements in the middle of the movement mechanic set the borders of the game.
