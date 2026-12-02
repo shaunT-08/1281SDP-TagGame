@@ -176,7 +176,7 @@ int game(int turn, statsc *stats)
         // Erase the old time, then write the new time remaining at the top of the screen.
         float time_remaining = 20.0 - GameClock(start_time);
         LCD.SetFontColor(BLACK);
-        LCD.FillRectangle(90, 4, 140, 18);
+        LCD.FillRectangle(90, 4, 135, 13);
         
         // Timer changes color based on the time remaining
         if (time_remaining < 5.0)
