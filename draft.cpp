@@ -268,8 +268,37 @@ int game(int turn, statsc *stats)
             LCD.DrawVerticalLine(1, 1, 239);
             LCD.DrawVerticalLine(319, 1, 239);
 
+            // Clock Frame
+            LCD.SetFontColor(WHITE);
+            LCD.DrawRectangle(125, 110, 80, 30);
+
+            // CLOCK
+            // Erase the old time, then write the new time remaining at the top of the screen.
+            float time_remaining = 20.0 - GameClock(start_time);
+            LCD.SetFontColor(BLACK);
+            LCD.FillRectangle(127, 112, 76, 26);
+        
+            // Timer changes color based on the time remaining
+            if (time_remaining < 5.0)
+            {
+            LCD.SetFontColor(RED);
+            }
+            else if (time_remaining < 10.0)
+            {
+            LCD.SetFontColor(YELLOW);
+            }
+            else
+            {
+            LCD.SetFontColor(GREEN);
+            }
+        
+            LCD.WriteAt(time_remaining, 130, 115);
+
+
             GenerateOhio(x1, y1, r);
             GenerateTTUN(x2, y2, r);
+
+
         }
 
 
