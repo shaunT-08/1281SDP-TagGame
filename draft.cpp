@@ -508,7 +508,7 @@ void statsf(statsc *stats)
 
 void credits()
 {
-     // print credits
+    // print credits
     LCD.Clear();
     LCD.SetFontScale(1);
     LCD.SetFontColor(DARKSEAGREEN);
@@ -518,7 +518,7 @@ void credits()
     LCD.WriteAt("Developed by Shaun Thomas and Rowan Downie", 30, 40);
     LCD.WriteAt("References / Sources:", 30, 80);
     LCD.WriteAt("- OSU FEH 1281.01 SDP Simulator Tutorials", 30, 100);
-    LCD.WriteAt("- VSCode native copilot", 30, 120);
+    LCD.WriteAt("- VSCode Copilot", 30, 120);
     LCD.WriteAt("- Field image hand-drawn using Pixilart.com", 30, 140);
     LCD.WriteAt("- Menu image created using Google's Gemini", 30, 160);
     LCD.WriteAt("- Michigan M sourced from:", 30, 180);
