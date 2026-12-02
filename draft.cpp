@@ -146,7 +146,10 @@ int game(int turn, statsc *stats)
     int x2 = 270, y2 = 110;
 
     // The radius of the circles is defined.
-    CONST int r = 10;
+    const int r = 10;
+
+    FEHImage field("Playingfield.png");
+    field.Draw(0, 0);
 
     // Lines marking the borders are drawn in the simulator.
     LCD.SetFontColor(WHITE);
