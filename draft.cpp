@@ -728,7 +728,7 @@ void DrawMaze()
     // Draw Square in the Bottom Left
 
 
-    // Draw Rectangle on the Right Side
+    // Draw Rectangle on the Right Side (NOTE: Difference to create tight space is 25 px)
     LCD.SetFontColor(WHITE);
     LCD.DrawRectangle(225, 30, 30, 190);
     LCD.SetFontColor(FIREBRICK);
