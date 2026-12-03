@@ -735,11 +735,14 @@ void DrawMaze()
     LCD.SetFontColor(DARKSEAGREEN);
     LCD.FillRectangle(66, 26, 28, 98);
 
+    // Cover up the overlap
+    LCD.FillRectangle(66, 26, 42, 28);
+
     // Draw Square in the Bottom Left
     LCD.SetFontColor(WHITE);
-    LCD.DrawRectangle(55, 165, 80, 50);
+    LCD.DrawRectangle(65, 165, 80, 50);
     LCD.SetFontColor(DARKSEAGREEN);
-    LCD.FillRectangle(56, 166, 78, 48);
+    LCD.FillRectangle(66, 166, 78, 48);
 
     // Draw Rectangle on the Right Side (NOTE: Difference to create tight space is 25 px)
     LCD.SetFontColor(WHITE);
