@@ -51,6 +51,7 @@ class statsc
 float GameClock(float);
 void DispClock(float);
 bool clockCollision (int x1, int y1);
+bool hitsRect(int x1, int y1, int left, int top, int right, int bottom);
 bool WallCollision(int x1, int y1);
 
 int Menu();
@@ -707,15 +708,7 @@ bool clockCollision (int x1, int y1)
     // The clock box spans x 120-200 and y 110-140, but a 10 point buffer is added
     // because the collision detection is based on the center of the sprite, with
     // the radius of 10
-    
-    if (y1 >= 110 - 10 && y1 <= 140 + 10 && x1 >= 120 - 10 && x1 <= 200 + 10) // If player is within bounds
-    {
-        return true;
-    }
-    else
-    {
-        return false;
-    }
+    return (x1 >= 120 - 10 && x1 <= 200 + 10 && y1 >= 110 - 10 && y1 <= 140 + 10);
 }
 
 //-----------------------------------------------------------------------------------------------------------------------------------------
@@ -791,16 +784,25 @@ bool hitsRect(int x1, int y1, int left, int top, int right, int bottom)
 bool WallCollision(int x1, int y1) {
 
     // Top Left L-Shape
-    if (hitsRect(x1, y1, 65, 25, 95, 125) || hitsRect(x1, y1, 65, 25, 165, 55)) return true;
+    if (hitsRect(x1, y1, 65, 25, 95, 125) || hitsRect(x1, y1, 65, 25, 165, 55)) {
+
+        return true;
+    }
 
     // Bottom Left Square
-    if (hitsRect(x1, y1, 65, 165, 145, 215)) return true;
+    if (hitsRect(x1, y1, 65, 165, 145, 215)) {
+        return true;
+    }
 
     // Right Side Rectangle
-    if (hitsRect(x1, y1, 235, 25, 255, 215)) return true;
+    if (hitsRect(x1, y1, 235, 25, 255, 215)) {
+        return true;
+    }
 
     // Bottom Center Upside Down T
-    if (hitsRect(x1, y1, 170, 205, 210, 215) || hitsRect(x1, y1, 185, 175, 195, 215)) return true;
+    if (hitsRect(x1, y1, 170, 205, 210, 215) || hitsRect(x1, y1, 185, 175, 195, 215)) {
+        return true;
+    }
 
     return false;
 }
