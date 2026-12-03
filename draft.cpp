@@ -200,7 +200,6 @@ int game(int turn, statsc *stats)
 
         //MICHIGAN MOVEMENT
         // Arrow Keys
-
         if (Keyboard.isPressed(KEY_UP) && (y2 > 11 && !clockCollision(x2, y2 - 2)))
         {
             y2 -= 2;
@@ -693,9 +692,9 @@ void DispClock(float start_time)
 bool clockCollision (int x1, int y1)
 {
     // This function checks to see if a player centred at (x1, y1) would overlap the clock box.
-    // The clock box spans x 120-200 and y 110-140; the zone is expanded by the avatar radius (10).
-    // The function returns true if the player would be in the zone and false if not.
-    if (y1 >= 110 - 10 && y1 <= 140 + 10 && x1 >= 120 - 10 && x1 <= 200 + 10)
+    // The clock box spans x 120-200 and y 110-140
+    
+    if (y1 >= 110 && y1 <= 140 && x1 >= 120 && x1 <= 200)
     {
         return true;
     }
