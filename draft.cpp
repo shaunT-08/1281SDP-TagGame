@@ -51,6 +51,7 @@ class statsc
 float GameClock(float);
 void DispClock(float);
 bool clockCollision (int x1, int y1);
+bool WallCollision(int x1, int y1);
 
 int Menu();
 int game(int turn, statsc *stats);
@@ -180,28 +181,28 @@ int game(int turn, statsc *stats)
         bool moved = false;
 
         // Ohio movement: W, A, S, D
-        if (Keyboard.isPressed(KEY_W) && (y1 > 11 && !clockCollision(x1, y1 - 2)))
+        if (Keyboard.isPressed(KEY_W) && (y1 > 11 && !clockCollision(x1, y1 - 2) && !WallCollision(x1, y1 - 2)))
         {
             y1 -= 2;
             if (y1 < 11) y1 = 11;
             moved = true;
         }
 
-        if (Keyboard.isPressed(KEY_A) && (x1 > 11 && !clockCollision(x1 - 2, y1)))
+        if (Keyboard.isPressed(KEY_A) && (x1 > 11 && !clockCollision(x1 - 2, y1) && !WallCollision(x1 - 2, y1)))
         {
             x1 -= 2;
             if (x1 < 11) x1 = 11;
             moved = true;
         }
 
-        if (Keyboard.isPressed(KEY_D) && (x1 < 308 && !clockCollision(x1 + 2, y1)))
+        if (Keyboard.isPressed(KEY_D) && (x1 < 308 && !clockCollision(x1 + 2, y1) && !WallCollision(x1 + 2, y1)))
         {
             x1 += 2;
             if (x1 > 308) x1 = 308;
             moved = true;
         }
 
-        if (Keyboard.isPressed(KEY_S) && (y1 < 228 && !clockCollision(x1, y1 + 2)))
+        if (Keyboard.isPressed(KEY_S) && (y1 < 228 && !clockCollision(x1, y1 + 2) && !WallCollision(x1, y1 + 2)))
         {
             y1 += 2;
             if (y1 > 228) y1 = 228;
@@ -210,28 +211,28 @@ int game(int turn, statsc *stats)
 
         //MICHIGAN MOVEMENT
         // Arrow Keys
-        if (Keyboard.isPressed(KEY_UP) && (y2 > 11 && !clockCollision(x2, y2 - 2)))
+        if (Keyboard.isPressed(KEY_UP) && (y2 > 11 && !clockCollision(x2, y2 - 2) && !WallCollision(x2, y2 - 2)))
         {
             y2 -= 2;
             if (y2 < 11) y2 = 11;
             moved = true;
         }
 
-        if (Keyboard.isPressed(KEY_LEFT) && (x2 > 11 && !clockCollision(x2 - 2, y2)))
+        if (Keyboard.isPressed(KEY_LEFT) && (x2 > 11 && !clockCollision(x2 - 2, y2) && !WallCollision(x2 - 2, y2)))
         {
             x2 -= 2;
             if (x2 < 11) x2 = 11;
             moved = true;
         }
 
-        if (Keyboard.isPressed(KEY_RIGHT) && (x2 < 308 && !clockCollision(x2 + 2, y2)))
+        if (Keyboard.isPressed(KEY_RIGHT) && (x2 < 308 && !clockCollision(x2 + 2, y2) && !WallCollision(x2 + 2, y2)))
         {
             x2 += 2;
             if (x2 > 308) x2 = 308;
             moved = true;
         }
 
-        if (Keyboard.isPressed(KEY_DOWN) && (y2 < 228 && !clockCollision(x2, y2 + 2)))
+        if (Keyboard.isPressed(KEY_DOWN) && (y2 < 228 && !clockCollision(x2, y2 + 2) && !WallCollision(x2, y2 + 2)))
         {
             y2 += 2;
             if (y2 > 228) y2 = 228;
@@ -706,7 +707,7 @@ bool clockCollision (int x1, int y1)
     // because the collision detection is based on the center of the sprite, with
     // the radius of 10
     
-    if (y1 >= 110 - 10 && y1 <= 140 + 10 && x1 >= 120 - 10 && x1 <= 200 + 10)
+    if (y1 >= 110 - 10 && y1 <= 140 + 10 && x1 >= 120 - 10 && x1 <= 200 + 10) // If player is within bounds
     {
         return true;
     }
@@ -771,6 +772,50 @@ void DrawMaze()
     LCD.Update();
 }
 
+// Coordinate Ranges for the maze:
+    // Top Left L-Shape: x 65-95 for y 25-125, x 65-165 for y 25-55
+    // Bottom Left Square: x 65-145 for y 165-215
+    // Right Side Rectangle: x 235-255 for y 25-215
+    // Bottom Center Upside Down T: x 170-210 for y 205-215, x 185-195 for y 175-215
+
+bool WallCollision(int x1, int y1) {
+
+    // if Player is within the Top Left L-Shape
+    if ((x1 >= 65 && x1 <= 95 && y1 >= 25 && y1 <= 125) || (x1 >= 65 && x1 <= 165 && y1 >= 25 && y1 <= 55)) {
+        return true;
+    
+    } else {
+
+        return false;
+    }
+
+    // if Player is within the Bottom Left Square
+    if (x1 >= 65 && x1 <= 145 && y1 >= 165 && y1 <= 215) {
+        return true;
+
+    } else {
+        
+        return false;
+    }
+
+    // if Player is within the Right Side Rectangle
+    if (x1 >= 235 && x1 <= 255 && y1 >= 25 && y1 <= 215) {
+        return true;
+
+    } else {
+
+        return false;
+    }
+
+    // if Player is within the Bottom Center Upside Down T
+    if ((x1 >= 170 && x1 <= 210 && y1 >= 205 && y1 <= 215) || (x1 >= 185 && x1 <= 195 && y1 >= 175 && y1 <= 215)) {
+        return true; 
+
+    } else {
+        
+        return false; 
+    }
+}
 
 //-----------------------------------------------------------------------------------------------------------------------------------------
 // (SHAUN) MUSIC FUNCTION:
