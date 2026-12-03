@@ -1,6 +1,7 @@
 // Tasks for Shaun:
 // -- Generate the Walls
 // -- Collision Mechanics
+//     -> Update clock collision for smooth collisions w/ clock borders. 
 // -- Make the sprites more complex (PROGRESSING)
 // -- BONUS: add Music for style points, cross the M out in the Title page
 
