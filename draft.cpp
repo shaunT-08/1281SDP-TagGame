@@ -22,6 +22,10 @@ using namespace std;
 // Load images for sprites.
 FEHImage M("MichiganM.png"); // Reference: https://brand.umich.edu/logos/
 
+// Load music for menu and gameplay. (PROGRESSING)
+// FEHSound MenuMusic("MenuMusic.wav");
+// FEHSound GameMusic("GameMusic.wav");
+
 // The 'statsc' class type is used to store the number of wins and the fastest time out for each player.
 class statsc
 {
@@ -47,6 +51,7 @@ class statsc
 float GameClock(float);
 void DispClock(float);
 bool clockCollision (int x1, int y1);
+
 int Menu();
 int game(int turn, statsc *stats);
 void statsf(statsc *stats);
@@ -54,8 +59,10 @@ void instructions();
 void credits();
 void exit_button();
 void quit();
+
 void GenerateOhio(int x1, int y1, int r);
 void GenerateTTUN(int x2, int y2, int r);
+void DrawMaze();
 
 //-----------------------------------------------------------------------------------------------------------------------------------------
 // MAIN FUNCTION:
@@ -160,6 +167,9 @@ int game(int turn, statsc *stats)
 
         // The countdown timer is displayed on the screen. 
         DispClock(start_time);
+
+        // Draw Maze
+        DrawMaze();
 
         // OHIO MOVEMENT
         // The program waits until W,A,S, or D is pressed and moves the avatar accordingly.
@@ -706,7 +716,30 @@ bool clockCollision (int x1, int y1)
     }
 }
 
+//-----------------------------------------------------------------------------------------------------------------------------------------
+// (SHAUN) Maze FUNCTION:
+//-----------------------------------------------------------------------------------------------------------------------------------------
+// This Function creates a maze, to make the game more engaging.
+void DrawMaze()
+{
+    // Draw L-Shape in the Top Left
+
+
+    // Draw Square in the Bottom Left
+
+
+    // Draw Rectangle on the Right Side
+    LCD.SetFontColor(FIREBRICK);
+    LCD.FillRectangle(200, 50, 20, 150);
+    LCD.Update();
+
+    // Draw Upside Down T shape in the bottom center
+    
+}
+
 
 //-----------------------------------------------------------------------------------------------------------------------------------------
 // (SHAUN) MUSIC FUNCTION:
 //-----------------------------------------------------------------------------------------------------------------------------------------
+
+// PROGRESSING
