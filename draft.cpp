@@ -723,11 +723,21 @@ bool clockCollision (int x1, int y1)
 void DrawMaze()
 {
     // Draw L-Shape in the Top Left
+    // Side Rectangle
+    LCD.SetFontColor(WHITE);
+    LCD.DrawRectangle(55, 25, 100, 30);
+    LCD.SetBackgroundColor(DARKSEAGREEN);
+    LCD.FillRectangle(56, 26, 98, 28);
 
+    // Top Rectangle
+    LCD.SetFontColor(WHITE);
+    LCD.DrawRectangle(55, 25, 30, 100);
+    LCD.SetBackgroundColor(DARKSEAGREEN);
+    LCD.FillRectangle(56, 26, 28, 98);
 
     // Draw Square in the Bottom Left
     LCD.SetFontColor(WHITE);
-    LCD.DrawRectangle(85, 165, 50, 50);
+    LCD.DrawRectangle(55, 165, 80, 50);
     LCD.SetFontColor(DARKSEAGREEN);
     LCD.FillRectangle(86, 166, 48, 48);
 
