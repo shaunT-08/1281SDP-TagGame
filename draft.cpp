@@ -361,7 +361,7 @@ int game(int turn, statsc *stats)
                 LCD.SetFontScale(1);
                 LCD.WriteAt("Time's Up! Michigan Won!", 20, 110);
                 LCD.Update();
-                Sleep(2.0);
+                Sleep(2000);
 
                 // The 'game' function returns 2 so that the next round starts with Michigan.
                 return 2;
@@ -377,7 +377,7 @@ int game(int turn, statsc *stats)
                 LCD.SetFontScale(1);
                 LCD.WriteAt("Time's Up! Ohio Won!", 35, 110);
                 LCD.Update();
-                Sleep(2.0);
+                Sleep(2000);
             
                 // The 'game' function returns 1 so that the next round starts with Ohio.
                 return 1;
@@ -404,7 +404,7 @@ int game(int turn, statsc *stats)
             LCD.SetFontScale(1);
             LCD.WriteAt("TAGGED!", 120, 60);
             LCD.Update();
-            Sleep(2.0);
+            Sleep(2000);
             
             // If it is currently Ohio's turn...
             if (turn ==1)
