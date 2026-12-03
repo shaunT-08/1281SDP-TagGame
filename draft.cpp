@@ -719,11 +719,10 @@ bool clockCollision (int x1, int y1)
 //-----------------------------------------------------------------------------------------------------------------------------------------
 // (SHAUN) Maze FUNCTION:
 //-----------------------------------------------------------------------------------------------------------------------------------------
+
 // This Function creates a maze, to make the game more engaging.
 void DrawMaze()
 {
-
-    // Bug: Colors flicker when Sprites move
     // Draw L-Shape in the Top Left
     // Side Rectangle
     LCD.SetFontColor(WHITE);
