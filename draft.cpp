@@ -133,11 +133,11 @@ int game(int turn, statsc *stats)
     }
 
     // The following variables are declared to record the x and y coordinates of the players.
-    // Ohio starts at (50,110).
-    int x1 = 50, y1 = 110;
+    // Ohio starts at (50,120).
+    int x1 = 50, y1 = 120;
 
-    // Michigan starts at (270,110)
-    int x2 = 270, y2 = 110;
+    // Michigan starts at (270,120)
+    int x2 = 270, y2 = 120;
 
     // The radius of the circles is defined.
     const int r = 10;
@@ -730,7 +730,7 @@ void DrawMaze()
 
     // Draw Rectangle on the Right Side
     LCD.SetFontColor(FIREBRICK);
-    LCD.FillRectangle(250, 50, 20, 150);
+    LCD.FillRectangle(215, 50, 20, 150);
     LCD.Update();
 
     // Draw Upside Down T shape in the bottom center
