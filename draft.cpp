@@ -242,7 +242,6 @@ int game(int turn, statsc *stats)
         // This was done so that a background could be implemented without having to worry about the avatars drawing black over the screen.  
         if (moved)
         {
-            LCD.Clear();
             field.Draw(0, 0);
             DrawMaze();
             LCD.SetFontColor(WHITE);
@@ -250,7 +249,6 @@ int game(int turn, statsc *stats)
             LCD.DrawHorizontalLine(239, 1, 319);
             LCD.DrawVerticalLine(0, 1, 239);
             LCD.DrawVerticalLine(319, 1, 239);
-            DispClock(start_time);
             GenerateOhio(x1, y1, r);
             GenerateTTUN(x2, y2, r);
         }
