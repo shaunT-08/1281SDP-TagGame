@@ -172,8 +172,6 @@ int game(int turn, statsc *stats)
         // Draw Maze
         DrawMaze();
 
-        LCD.Update();
-
         // OHIO MOVEMENT
         // The program waits until W,A,S, or D is pressed and moves the avatar accordingly.
         // The 'if' statements in the middle of the movement mechanic set the borders of the game.
