@@ -782,25 +782,25 @@ void DrawMaze()
 bool WallCollision(int x1, int y1) {
 
     // if Player is within the Top Left L-Shape
-    if ((x1 >= 63 && x1 <= 97 && y1 >= 23 && y1 <= 127) || (x1 >= 63 && x1 <= 167 && y1 >= 23 && y1 <= 57)) {
+    if ((x1 >= 65 && x1 <= 95 && y1 >= 25 && y1 <= 125) || (x1 >= 65 && x1 <= 165 && y1 >= 25 && y1 <= 55)) {
         return true;
     
     }
 
     // if Player is within the Bottom Left Square
-    if (x1 >= 63 && x1 <= 147 && y1 >= 163 && y1 <= 217) {
+    if (x1 >= 65 && x1 <= 145 && y1 >= 165 && y1 <= 215) {
         return true;
 
     }
 
     // if Player is within the Right Side Rectangle
-    if (x1 >= 233 && x1 <= 257 && y1 >= 23 && y1 <= 217) {
+    if (x1 >= 235 && x1 <= 255 && y1 >= 25 && y1 <= 215) {
         return true;
 
     }
 
     // if Player is within the Bottom Center Upside Down T
-    if ((x1 >= 170 && x1 <= 212 && y1 >= 203 && y1 <= 217) || (x1 >= 183 && x1 <= 197 && y1 >= 173 && y1 <= 217)) {
+    if ((x1 >= 170 && x1 <= 210 && y1 >= 205 && y1 <= 215) || (x1 >= 185 && x1 <= 195 && y1 >= 175 && y1 <= 215)) {
         return true; 
 
     } 
