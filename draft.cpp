@@ -725,15 +725,15 @@ void DrawMaze()
     // Draw L-Shape in the Top Left
     // Side Rectangle
     LCD.SetFontColor(WHITE);
-    LCD.DrawRectangle(75, 25, 100, 30);
+    LCD.DrawRectangle(65, 25, 100, 30);
     LCD.SetFontColor(DARKSEAGREEN);
-    LCD.FillRectangle(76, 26, 98, 28);
+    LCD.FillRectangle(66, 26, 98, 28);
 
     // Top Rectangle
     LCD.SetFontColor(WHITE);
-    LCD.DrawRectangle(75, 25, 30, 100);
+    LCD.DrawRectangle(65, 25, 30, 100);
     LCD.SetFontColor(DARKSEAGREEN);
-    LCD.FillRectangle(76, 26, 28, 98);
+    LCD.FillRectangle(66, 26, 28, 98);
 
     // Draw Square in the Bottom Left
     LCD.SetFontColor(WHITE);
