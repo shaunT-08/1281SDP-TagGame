@@ -765,6 +765,9 @@ void DrawMaze()
     LCD.SetFontColor(DARKSEAGREEN);
     LCD.FillRectangle(186, 176, 8, 38);
 
+    // Erase the Overlap
+    LCD.SetFontColor(DARKSEAGREEN);
+    LCD.FillRectangle(180, 206, 20, 8);
     LCD.Update();
 }
 
