@@ -728,6 +728,8 @@ void DrawMaze()
     // Draw Square in the Bottom Left
     LCD.SetFontColor(WHITE);
     LCD.DrawRectangle(85, 165, 50, 50);
+    LCD.SetFontColor(DARKSEAGREEN);
+    LCD.FillRectangle(86, 166, 48, 48);
 
     // Draw Rectangle on the Right Side (NOTE: Difference to create tight space is 25 px)
     LCD.SetFontColor(WHITE);
