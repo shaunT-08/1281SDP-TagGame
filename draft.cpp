@@ -67,7 +67,7 @@ Buckeye::Buckeye(int x1, int y1, int r1)
     r = r1;
 }
 
-void GenerateOhio(int x1, int y1, int r1)
+void Buckeye::GenerateOhio(int x1, int y1, int r1)
 {
     // Generate the Ohio sprites.
     LCD.SetFontColor(RED);
@@ -106,7 +106,7 @@ TTUN::TTUN(int x2, int y2, int r2)
     r = r2;
 }
 
-void GenerateTTUN(int x2, int y2, int r) {
+void TTUN::GenerateTTUN(int x2, int y2, int r2) {
     
     // Generate the Michigan sprites.
     LCD.SetFontColor(BLUE);
