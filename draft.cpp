@@ -837,8 +837,7 @@ bool hitsRect(int x1, int y1, int left, int top, int right, int bottom)
 bool WallCollision(int x1, int y1) {
 
     // Top Left L-Shape
-    if (hitsRect(x1, y1, 65, 25, 95, 125) || hitsRect(x1, y1, 65, 25, 165, 55)) {
-
+    if (hitsRect(x1, y1, 65, 25, 95, 125) || hitsRect(x1, y1, 65, 25, 165, 55)){
         return true;
     }
 
