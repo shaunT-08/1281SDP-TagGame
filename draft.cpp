@@ -23,6 +23,10 @@ FEHImage M("MichiganM.png"); // Reference: https://brand.umich.edu/logos/
 // FEHSound MenuMusic("MenuMusic.wav");
 // FEHSound GameMusic("GameMusic.wav");
 
+//-----------------------------------------------------------------------------------------------------------------------------------------
+// (ROWAN) STATISTICS CLASS:
+//-----------------------------------------------------------------------------------------------------------------------------------------
+
 // The 'statsc' class type is used to store the number of wins and the fastest time out for each player.
 class statsc
 {
