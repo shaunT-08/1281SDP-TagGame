@@ -2,7 +2,7 @@
 // -- Generate the Walls (DONE)
 // -- Collision Mechanics (DONE)
 // -- Make the sprites more complex (PROGRESSING)
-// -- Add another Class
+// -- Add another Class (DONE)
 // -- BONUS: add Music for style points, cross the M out in the Title page
 
 
