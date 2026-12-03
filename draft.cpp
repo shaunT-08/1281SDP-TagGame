@@ -172,6 +172,8 @@ int game(int turn, statsc *stats)
         // Draw Maze
         DrawMaze();
 
+        LCD.Update();
+
         // OHIO MOVEMENT
         // The program waits until W,A,S, or D is pressed and moves the avatar accordingly.
         // The 'if' statements in the middle of the movement mechanic set the borders of the game.
@@ -769,7 +771,7 @@ void DrawMaze()
     // Erase the Overlap
     LCD.SetFontColor(DARKSEAGREEN);
     LCD.FillRectangle(180, 206, 20, 8);
-    LCD.Update();
+
 }
 
 // Coordinate Ranges for the maze:
@@ -778,6 +780,7 @@ void DrawMaze()
     // Right Side Rectangle: x 235-255 for y 25-215
     // Bottom Center Upside Down T: x 170-210 for y 205-215, x 185-195 for y 175-215
 
+/*
 bool WallCollision(int x1, int y1) {
 
     // if Player is within the Top Left L-Shape
@@ -816,6 +819,8 @@ bool WallCollision(int x1, int y1) {
         return false; 
     }
 }
+
+*/
 
 //-----------------------------------------------------------------------------------------------------------------------------------------
 // (SHAUN) MUSIC FUNCTION:
