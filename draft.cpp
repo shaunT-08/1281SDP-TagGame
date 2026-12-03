@@ -1,7 +1,6 @@
 // Tasks for Shaun:
 // -- Generate the Walls
 // -- Collision Mechanics
-//     -> Update clock collision for smooth collisions w/ clock borders. 
 // -- Make the sprites more complex (PROGRESSING)
 // -- BONUS: add Music for style points, cross the M out in the Title page
 
@@ -17,16 +16,15 @@
 #include "FEHKeyboard.h"
 #include "FEHSound.h" // For Funsies
 
+// This was included becuase of a bug with LiveShare that would not let the file build without it. 
+using namespace std;
+
 // Load images for sprites.
 FEHImage M("MichiganM.png"); // Reference: https://brand.umich.edu/logos/
 
 // Load music for menu and gameplay. (PROGRESSING)
 // FEHSound MenuMusic("MenuMusic.wav");
 // FEHSound GameMusic("GameMusic.wav");
-
-//-----------------------------------------------------------------------------------------------------------------------------------------
-// (ROWAN) STATISTICS CLASS:
-//-----------------------------------------------------------------------------------------------------------------------------------------
 
 // The 'statsc' class type is used to store the number of wins and the fastest time out for each player.
 class statsc
@@ -148,9 +146,6 @@ int game(int turn, statsc *stats)
     FEHImage field("Playingfield.png");
     field.Draw(0, 0);
 
-    // Draw Maze
-    DrawMaze();
-
     // Lines marking the borders are drawn in the simulator.
     LCD.SetFontColor(WHITE);
     LCD.DrawHorizontalLine( 0, 1, 319 );
@@ -173,6 +168,9 @@ int game(int turn, statsc *stats)
         // The countdown timer is displayed on the screen. 
         DispClock(start_time);
 
+        // Draw Maze
+        DrawMaze();
+
         // OHIO MOVEMENT
         // The program waits until W,A,S, or D is pressed and moves the avatar accordingly.
         // The 'if' statements in the middle of the movement mechanic set the borders of the game.
@@ -182,28 +180,28 @@ int game(int turn, statsc *stats)
         bool moved = false;
 
         // Ohio movement: W, A, S, D
-        if (Keyboard.isPressed(KEY_W) && (y1 > 11 && !clockCollision(x1, y1)))
+        if (Keyboard.isPressed(KEY_W) && (y1 > 11 && !clockCollision(x1, y1 - 2)))
         {
             y1 -= 2;
             if (y1 < 11) y1 = 11;
             moved = true;
         }
 
-        if (Keyboard.isPressed(KEY_A) && (x1 > 11 && !clockCollision(x1, y1)))
+        if (Keyboard.isPressed(KEY_A) && (x1 > 11 && !clockCollision(x1 - 2, y1)))
         {
             x1 -= 2;
             if (x1 < 11) x1 = 11;
             moved = true;
         }
 
-        if (Keyboard.isPressed(KEY_D) && (x1 < 308 && !clockCollision(x1, y1)))
+        if (Keyboard.isPressed(KEY_D) && (x1 < 308 && !clockCollision(x1 + 2, y1)))
         {
             x1 += 2;
             if (x1 > 308) x1 = 308;
             moved = true;
         }
 
-        if (Keyboard.isPressed(KEY_S) && (y1 < 228 && !clockCollision(x1, y1)))
+        if (Keyboard.isPressed(KEY_S) && (y1 < 228 && !clockCollision(x1, y1 + 2)))
         {
             y1 += 2;
             if (y1 > 228) y1 = 228;
@@ -212,28 +210,28 @@ int game(int turn, statsc *stats)
 
         //MICHIGAN MOVEMENT
         // Arrow Keys
-        if (Keyboard.isPressed(KEY_UP) && (y2 > 11 && !clockCollision(x2, y2)))
+        if (Keyboard.isPressed(KEY_UP) && (y2 > 11 && !clockCollision(x2, y2 - 2)))
         {
             y2 -= 2;
             if (y2 < 11) y2 = 11;
             moved = true;
         }
 
-        if (Keyboard.isPressed(KEY_LEFT) && (x2 > 11 && !clockCollision(x2, y2)))
+        if (Keyboard.isPressed(KEY_LEFT) && (x2 > 11 && !clockCollision(x2 - 2, y2)))
         {
             x2 -= 2;
             if (x2 < 11) x2 = 11;
             moved = true;
         }
 
-        if (Keyboard.isPressed(KEY_RIGHT) && (x2 < 308 && !clockCollision(x2, y2)))
+        if (Keyboard.isPressed(KEY_RIGHT) && (x2 < 308 && !clockCollision(x2 + 2, y2)))
         {
             x2 += 2;
             if (x2 > 308) x2 = 308;
             moved = true;
         }
 
-        if (Keyboard.isPressed(KEY_DOWN) && (y2 < 228 && !clockCollision(x2, y2)))
+        if (Keyboard.isPressed(KEY_DOWN) && (y2 < 228 && !clockCollision(x2, y2 + 2)))
         {
             y2 += 2;
             if (y2 > 228) y2 = 228;
@@ -244,14 +242,14 @@ int game(int turn, statsc *stats)
         // This was done so that a background could be implemented without having to worry about the avatars drawing black over the screen.  
         if (moved)
         {
+            LCD.Clear();
             field.Draw(0, 0);
-            DrawMaze();
-            DispClock(start_time);
             LCD.SetFontColor(WHITE);
             LCD.DrawHorizontalLine(0, 1, 319);
             LCD.DrawHorizontalLine(239, 1, 319);
             LCD.DrawVerticalLine(0, 1, 239);
             LCD.DrawVerticalLine(319, 1, 239);
+            DispClock(start_time);
             GenerateOhio(x1, y1, r);
             GenerateTTUN(x2, y2, r);
         }
@@ -273,7 +271,7 @@ int game(int turn, statsc *stats)
                 LCD.SetFontScale(1);
                 LCD.WriteAt("Time's Up! Michigan Won!", 20, 110);
                 LCD.Update();
-                Sleep(2000);
+                Sleep(2.0);
 
                 // The 'game' function returns 2 so that the next round starts with Michigan.
                 return 2;
@@ -289,7 +287,7 @@ int game(int turn, statsc *stats)
                 LCD.SetFontScale(1);
                 LCD.WriteAt("Time's Up! Ohio Won!", 35, 110);
                 LCD.Update();
-                Sleep(2000);
+                Sleep(2.0);
             
                 // The 'game' function returns 1 so that the next round starts with Ohio.
                 return 1;
@@ -316,7 +314,7 @@ int game(int turn, statsc *stats)
             LCD.SetFontScale(1);
             LCD.WriteAt("TAGGED!", 120, 60);
             LCD.Update();
-            Sleep(2000);
+            Sleep(2.0);
             
             // If it is currently Ohio's turn...
             if (turn ==1)
@@ -708,16 +706,24 @@ bool clockCollision (int x1, int y1)
     // because the collision detection is based on the center of the sprite, with
     // the radius of 10
     
-    return (y1 >= 110 - 10 && y1 <= 140 + 10 && x1 >= 120 - 10 && x1 <= 200 + 10);
+    if (y1 >= 110 - 10 && y1 <= 140 + 10 && x1 >= 120 - 10 && x1 <= 200 + 10)
+    {
+        return true;
+    }
+    else
+    {
+        return false;
+    }
 }
 
 //-----------------------------------------------------------------------------------------------------------------------------------------
 // (SHAUN) Maze FUNCTION:
 //-----------------------------------------------------------------------------------------------------------------------------------------
-
 // This Function creates a maze, to make the game more engaging.
 void DrawMaze()
 {
+
+    // Bug: Colors flicker when Sprites move
     // Draw L-Shape in the Top Left
     // Side Rectangle
     LCD.SetFontColor(WHITE);
@@ -762,6 +768,7 @@ void DrawMaze()
     // Erase the Overlap
     LCD.SetFontColor(DARKSEAGREEN);
     LCD.FillRectangle(180, 206, 20, 8);
+    LCD.Update();
 }
 
 
