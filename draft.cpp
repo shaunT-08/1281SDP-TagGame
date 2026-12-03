@@ -746,9 +746,9 @@ void DrawMaze()
 
     // Draw Rectangle on the Right Side (NOTE: Difference to create tight space is 25 px)
     LCD.SetFontColor(WHITE);
-    LCD.DrawRectangle(225, 25, 30, 190);
+    LCD.DrawRectangle(235, 25, 20, 190);
     LCD.SetFontColor(FIREBRICK); // Bug: Color keeps on flicking when sprites move
-    LCD.FillRectangle(226, 26, 28, 188);
+    LCD.FillRectangle(236, 26, 18, 188);
 
     // Draw Upside Down T shape in the bottom center
     
