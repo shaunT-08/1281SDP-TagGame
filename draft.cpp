@@ -244,6 +244,7 @@ int game(int turn, statsc *stats)
         {
             field.Draw(0, 0);
             DrawMaze();
+            DispClock(start_time);
             LCD.SetFontColor(WHITE);
             LCD.DrawHorizontalLine(0, 1, 319);
             LCD.DrawHorizontalLine(239, 1, 319);
