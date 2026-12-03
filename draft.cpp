@@ -753,8 +753,15 @@ void DrawMaze()
     LCD.FillRectangle(236, 26, 18, 188);
 
     // Draw Upside Down T shape in the bottom center
+    // Bottom Horizontal Rectangle
     LCD.SetFontColor(WHITE);
-    LCD.DrawRectangle(170, 185, 20, 30);
+    LCD.DrawRectangle(170, 195, 65, 20);
+    LCD.SetFontColor(DARKSEAGREEN);
+    LCD.FillRectangle(171, 196, 63, 18);
+
+    // Top Vertical Rectangle
+    LCD.SetFontColor(WHITE);
+
 
     LCD.Update();
 }
