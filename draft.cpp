@@ -1,7 +1,8 @@
 // Tasks for Shaun:
-// -- Generate the Walls
-// -- Collision Mechanics
+// -- Generate the Walls (DONE)
+// -- Collision Mechanics (DONE)
 // -- Make the sprites more complex (PROGRESSING)
+// -- Add another Class
 // -- BONUS: add Music for style points, cross the M out in the Title page
 
 
@@ -47,6 +48,79 @@ class statsc
     }
 };
 
+class Buckeye
+{
+    private:
+    int x;
+    int y;
+    int r;
+
+    public:
+    Buckeye(int x = 0, int y = 0, int r = 10);
+    void GenerateOhio(int x1, int y1, int r1);
+};
+
+Buckeye::Buckeye(int x1, int y1, int r1)
+{
+    x = x1;
+    y = y1;
+    r = r1;
+}
+
+void GenerateOhio(int x1, int y1, int r1)
+{
+    // Generate the Ohio sprites.
+    LCD.SetFontColor(RED);
+    LCD.FillCircle(x1, y1, r1);
+    LCD.SetFontColor(WHITE);
+    LCD.DrawCircle(x1, y1, r1);
+    LCD.SetFontColor(TAN);
+    LCD.FillCircle(x1, y1, r1 - 2);
+    
+    // Brutus Eyes
+    LCD.SetFontColor(BLACK);
+    LCD.FillCircle(x1 - 4, y1 - 2, 2);
+    LCD.FillCircle(x1 + 4, y1 - 2, 2);
+
+    // Brutus Mouth
+    LCD.SetFontColor(RED);
+    LCD.FillRectangle(x1 - 4, y1 + 2, 8, 2);
+}
+
+class TTUN
+{
+    private:
+    int x;
+    int y;
+    int r;
+
+    public:
+    TTUN(int x = 0, int y = 0, int r = 10);
+    void GenerateTTUN(int x2, int y2, int r2);
+};
+
+TTUN::TTUN(int x2, int y2, int r2)
+{
+    x = x2;
+    y = y2;
+    r = r2;
+}
+
+void GenerateTTUN(int x2, int y2, int r) {
+    
+    // Generate the Michigan sprites.
+    LCD.SetFontColor(BLUE);
+    LCD.FillCircle(x2, y2, r);
+    LCD.SetFontColor(WHITE);
+    LCD.DrawCircle(x2, y2, r);
+    LCD.SetFontColor(DARKBLUE);
+    LCD.FillCircle(x2, y2, r - 2);
+    
+    // Add the M
+    M.Draw(x2 - 7, y2 - 5);
+}
+
+
 // The function prototypes are given here. For an overview of each function, see the function definition section.
 float GameClock(float);
 void DispClock(float);
@@ -62,7 +136,6 @@ void credits();
 void exit_button();
 void quit();
 
-void GenerateOhio(int x1, int y1, int r);
 void GenerateTTUN(int x2, int y2, int r);
 void DrawMaze();
 
@@ -159,8 +232,11 @@ int game(int turn, statsc *stats)
     LCD.DrawVerticalLine(319, 1, 239);
 
     // The players' characters are drawn in the simulator with their respective functions.
-    GenerateOhio(x1, y1, r);
-    GenerateTTUN(x2, y2, r);
+    Buckeye Buckeye1(x1, y1, r);
+    Buckeye1.GenerateOhio(x1, y1, r);
+
+    TTUN TTUN1(x2, y2, r);
+    TTUN1.GenerateTTUN(x2, y2, r);
     LCD.Update();
     
     // The variable 'start_time' records the time that the round began.
@@ -253,8 +329,8 @@ int game(int turn, statsc *stats)
             LCD.DrawVerticalLine(0, 1, 239);
             LCD.DrawVerticalLine(319, 1, 239);
             DispClock(start_time);
-            GenerateOhio(x1, y1, r);
-            GenerateTTUN(x2, y2, r);
+            Buckeye1.GenerateOhio(x1, y1, r);
+            TTUN1.GenerateTTUN(x2, y2, r);
         }
 
         // The 'GameClock' function takes the variable 'start_time' as an input and returns the amount of elapsed time for a round.
@@ -631,41 +707,6 @@ void exit_button()
 // (SHAUN) GENERATE SPRITES FUNCTIONS:
 //-----------------------------------------------------------------------------------------------------------------------------------------
 
-void GenerateOhio(int x1, int y1, int r) {
-    
-    // Generate the Ohio sprites.
-    LCD.SetFontColor(RED);
-    LCD.FillCircle(x1, y1, r);
-    LCD.SetFontColor(WHITE);
-    LCD.DrawCircle(x1, y1, r);
-    LCD.SetFontColor(TAN);
-    LCD.FillCircle(x1, y1, r - 2);
-    
-    // Brutus Eyes
-    LCD.SetFontColor(BLACK);
-    LCD.FillCircle(x1 - 4, y1 - 2, 2);
-    LCD.FillCircle(x1 + 4, y1 - 2, 2);
-
-    // Brutus Mouth
-    LCD.SetFontColor(RED);
-    LCD.FillRectangle(x1 - 4, y1 + 2, 8, 2);
-
-}
-
-void GenerateTTUN(int x2, int y2, int r) {
-    
-    // Generate the Michigan sprites.
-    LCD.SetFontColor(BLUE);
-    LCD.FillCircle(x2, y2, r);
-    LCD.SetFontColor(WHITE);
-    LCD.DrawCircle(x2, y2, r);
-    LCD.SetFontColor(DARKBLUE);
-    LCD.FillCircle(x2, y2, r - 2);
-    
-    // Add the M
-    M.Draw(x2 - 7, y2 - 5);
-}
-
 //-----------------------------------------------------------------------------------------------------------------------------------------
 // (SHAUN) CLOCK DISPLAY FUNCTION:
 //-----------------------------------------------------------------------------------------------------------------------------------------
@@ -807,7 +848,6 @@ bool WallCollision(int x1, int y1) {
     return false;
 }
 
- 
 
 //-----------------------------------------------------------------------------------------------------------------------------------------
 // (SHAUN) MUSIC FUNCTION:
