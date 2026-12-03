@@ -502,7 +502,7 @@ int Menu()
 
     // The 'm' in 'Game' is crossed out.
     LCD.SetFontColor(RED);
-    LCD.WriteAt("X", 204,24);
+    LCD.WriteAt("X", 204,23);
     LCD.Update();
     
     // The variables 'x' and 'y' are initialized to track the cursor.
