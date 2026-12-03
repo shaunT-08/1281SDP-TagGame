@@ -729,8 +729,9 @@ void DrawMaze()
 
 
     // Draw Rectangle on the Right Side
-    LCD.SetFontColor(FIREBRICK);
+    LCD.SetFontColor(WHITE);
     LCD.DrawRectangle(225, 30, 30, 190);
+    LCD.SetFontColor(FIREBRICK);
     LCD.FillRectangle(227, 32, 26, 186);
     LCD.Update();
 
