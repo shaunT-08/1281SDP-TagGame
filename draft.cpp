@@ -730,7 +730,7 @@ void DrawMaze()
 
     // Draw Rectangle on the Right Side
     LCD.SetFontColor(FIREBRICK);
-    LCD.FillRectangle(300, 50, 20, 150);
+    LCD.FillRectangle(250, 50, 20, 150);
     LCD.Update();
 
     // Draw Upside Down T shape in the bottom center
