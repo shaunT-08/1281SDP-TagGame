@@ -118,7 +118,7 @@ TTUN::TTUN(int x2, int y2, int r2)
     r = r2;
 }
 
-void TTUN::GenerateTTUN(int x2, int y2, int r2) {
+void TTUN::GenerateTTUN(int x2, int y2, int r) {
     
     // Generate the Michigan sprites.
     LCD.SetFontColor(BLUE);
