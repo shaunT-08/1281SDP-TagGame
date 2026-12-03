@@ -17,7 +17,7 @@
 #include "FEHSound.h" // For Funsies
 
 // This was included becuase of a bug with LiveShare that would not let the file build without it. 
-using namespace std;
+//using namespace std;
 
 // Load images for sprites.
 FEHImage M("MichiganM.png"); // Reference: https://brand.umich.edu/logos/
