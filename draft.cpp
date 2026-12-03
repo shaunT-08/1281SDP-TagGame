@@ -722,6 +722,8 @@ bool clockCollision (int x1, int y1)
 // This Function creates a maze, to make the game more engaging.
 void DrawMaze()
 {
+
+    // Bug: Colors flicker when Sprites move
     // Draw L-Shape in the Top Left
     // Side Rectangle
     LCD.SetFontColor(WHITE);
@@ -747,11 +749,12 @@ void DrawMaze()
     // Draw Rectangle on the Right Side (NOTE: Difference to create tight space is 25 px)
     LCD.SetFontColor(WHITE);
     LCD.DrawRectangle(235, 25, 20, 190);
-    LCD.SetFontColor(FIREBRICK); // Bug: Color keeps on flicking when sprites move
+    LCD.SetFontColor(DARKSEAGREEN); 
     LCD.FillRectangle(236, 26, 18, 188);
 
     // Draw Upside Down T shape in the bottom center
-    
+    LCD.SetFontColor(WHITE);
+    LCD.DrawRectangle(170, 185, 20, 30);
 
     LCD.Update();
 }
