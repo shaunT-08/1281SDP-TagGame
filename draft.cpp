@@ -707,14 +707,7 @@ bool clockCollision (int x1, int y1)
     // because the collision detection is based on the center of the sprite, with
     // the radius of 10
     
-    if (y1 >= 110 - 10 && y1 <= 140 + 10 && x1 >= 120 - 10 && x1 <= 200 + 10)
-    {
-        return true;
-    }
-    else
-    {
-        return false;
-    }
+    return (y1 >= 110 - 10 && y1 <= 140 + 10 && x1 >= 120 - 10 && x1 <= 200 + 10);
 }
 
 //-----------------------------------------------------------------------------------------------------------------------------------------
