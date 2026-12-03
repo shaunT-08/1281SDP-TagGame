@@ -5,6 +5,7 @@
 // -- Add another Class (DONE)
 // -- BONUS: add Music for style points, cross the M out in the Title page
 
+// -- FIX PIXEL BUFFER BETWEEN SPRITES AND WALLS
 
 //-----------------------------------------------------------------------------------------------------------------------------------------
 // PRE-PROCESSING:
