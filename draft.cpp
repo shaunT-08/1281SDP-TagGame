@@ -181,28 +181,28 @@ int game(int turn, statsc *stats)
         bool moved = false;
 
         // Ohio movement: W, A, S, D
-        if (Keyboard.isPressed(KEY_W) && (y1 > 11 && !clockCollision(x1, y1 - 2) && !WallCollision(x1, y1 - 14)))
+        if (Keyboard.isPressed(KEY_W) && (y1 > 11 && !clockCollision(x1, y1 - 2) && !WallCollision(x1, y1 - 2)))
         {
             y1 -= 2;
             if (y1 < 11) y1 = 11;
             moved = true;
         }
 
-        if (Keyboard.isPressed(KEY_A) && (x1 > 11 && !clockCollision(x1 - 2, y1) && !WallCollision(x1 - 14, y1)))
+        if (Keyboard.isPressed(KEY_A) && (x1 > 11 && !clockCollision(x1 - 2, y1) && !WallCollision(x1 - 2, y1)))
         {
             x1 -= 2;
             if (x1 < 11) x1 = 11;
             moved = true;
         }
 
-        if (Keyboard.isPressed(KEY_D) && (x1 < 308 && !clockCollision(x1 + 2, y1) && !WallCollision(x1 + 14, y1)))
+        if (Keyboard.isPressed(KEY_D) && (x1 < 308 && !clockCollision(x1 + 2, y1) && !WallCollision(x1 + 2, y1)))
         {
             x1 += 2;
             if (x1 > 308) x1 = 308;
             moved = true;
         }
 
-        if (Keyboard.isPressed(KEY_S) && (y1 < 228 && !clockCollision(x1, y1 + 2) && !WallCollision(x1, y1 + 14)))
+        if (Keyboard.isPressed(KEY_S) && (y1 < 228 && !clockCollision(x1, y1 + 2) && !WallCollision(x1, y1 + 2)))
         {
             y1 += 2;
             if (y1 > 228) y1 = 228;
@@ -211,28 +211,28 @@ int game(int turn, statsc *stats)
 
         //MICHIGAN MOVEMENT
         // Arrow Keys
-        if (Keyboard.isPressed(KEY_UP) && (y2 > 11 && !clockCollision(x2, y2 - 2) && !WallCollision(x2, y2 - 14)))
+        if (Keyboard.isPressed(KEY_UP) && (y2 > 11 && !clockCollision(x2, y2 - 2) && !WallCollision(x2, y2 - 2)))
         {
             y2 -= 2;
             if (y2 < 11) y2 = 11;
             moved = true;
         }
 
-        if (Keyboard.isPressed(KEY_LEFT) && (x2 > 11 && !clockCollision(x2 - 2, y2) && !WallCollision(x2 - 14, y2)))
+        if (Keyboard.isPressed(KEY_LEFT) && (x2 > 11 && !clockCollision(x2 - 2, y2) && !WallCollision(x2 - 2, y2)))
         {
             x2 -= 2;
             if (x2 < 11) x2 = 11;
             moved = true;
         }
 
-        if (Keyboard.isPressed(KEY_RIGHT) && (x2 < 308 && !clockCollision(x2 + 2, y2) && !WallCollision(x2 + 14, y2)))
+        if (Keyboard.isPressed(KEY_RIGHT) && (x2 < 308 && !clockCollision(x2 + 2, y2) && !WallCollision(x2 + 2, y2)))
         {
             x2 += 2;
             if (x2 > 308) x2 = 308;
             moved = true;
         }
 
-        if (Keyboard.isPressed(KEY_DOWN) && (y2 < 228 && !clockCollision(x2, y2 + 2) && !WallCollision(x2, y2 + 14)))
+        if (Keyboard.isPressed(KEY_DOWN) && (y2 < 228 && !clockCollision(x2, y2 + 2) && !WallCollision(x2, y2 + 2)))
         {
             y2 += 2;
             if (y2 > 228) y2 = 228;
@@ -779,31 +779,28 @@ void DrawMaze()
     // Bottom Center Upside Down T: x 170-210 for y 205-215, x 185-195 for y 175-215
 
 
+// Checks if a rectangle (left, top, right, bottom), grown by the sprite radius on every side, contains the point (x1, y1).
+// Like clockCollision, the buffer means the whole circle is checked, not just its center.
+bool hitsRect(int x1, int y1, int left, int top, int right, int bottom)
+{
+    const int buffer = 10; // sprite radius
+    return x1 >= left - buffer && x1 <= right + buffer && y1 >= top - buffer && y1 <= bottom + buffer;
+}
+
+// Returns true if a player centred at (x1, y1) would overlap any maze wall.
 bool WallCollision(int x1, int y1) {
 
-    // if Player is within the Top Left L-Shape
-    if ((x1 >= 65 && x1 <= 95 && y1 >= 25 && y1 <= 125) || (x1 >= 65 && x1 <= 165 && y1 >= 25 && y1 <= 55)) {
-        return true;
-    
-    }
+    // Top Left L-Shape
+    if (hitsRect(x1, y1, 65, 25, 95, 125) || hitsRect(x1, y1, 65, 25, 165, 55)) return true;
 
-    // if Player is within the Bottom Left Square
-    if (x1 >= 65 && x1 <= 145 && y1 >= 165 && y1 <= 215) {
-        return true;
+    // Bottom Left Square
+    if (hitsRect(x1, y1, 65, 165, 145, 215)) return true;
 
-    }
+    // Right Side Rectangle
+    if (hitsRect(x1, y1, 235, 25, 255, 215)) return true;
 
-    // if Player is within the Right Side Rectangle
-    if (x1 >= 235 && x1 <= 255 && y1 >= 25 && y1 <= 215) {
-        return true;
-
-    }
-
-    // if Player is within the Bottom Center Upside Down T
-    if ((x1 >= 170 && x1 <= 210 && y1 >= 205 && y1 <= 215) || (x1 >= 185 && x1 <= 195 && y1 >= 175 && y1 <= 215)) {
-        return true; 
-
-    } 
+    // Bottom Center Upside Down T
+    if (hitsRect(x1, y1, 170, 205, 210, 215) || hitsRect(x1, y1, 185, 175, 195, 215)) return true;
 
     return false;
 }
