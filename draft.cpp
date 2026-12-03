@@ -147,6 +147,9 @@ int game(int turn, statsc *stats)
     FEHImage field("Playingfield.png");
     field.Draw(0, 0);
 
+    // Draw Maze
+    DrawMaze();
+
     // Lines marking the borders are drawn in the simulator.
     LCD.SetFontColor(WHITE);
     LCD.DrawHorizontalLine( 0, 1, 319 );
@@ -168,9 +171,6 @@ int game(int turn, statsc *stats)
 
         // The countdown timer is displayed on the screen. 
         DispClock(start_time);
-
-        // Draw Maze
-        DrawMaze();
 
         // OHIO MOVEMENT
         // The program waits until W,A,S, or D is pressed and moves the avatar accordingly.
@@ -245,6 +245,7 @@ int game(int turn, statsc *stats)
         {
             LCD.Clear();
             field.Draw(0, 0);
+            DrawMaze();
             LCD.SetFontColor(WHITE);
             LCD.DrawHorizontalLine(0, 1, 319);
             LCD.DrawHorizontalLine(239, 1, 319);
