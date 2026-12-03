@@ -1,6 +1,7 @@
 // Tasks for Shaun:
 // -- Generate the Walls
 // -- Collision Mechanics
+//     -> Update clock collision for smooth collisions w/ clock borders. 
 // -- Make the sprites more complex (PROGRESSING)
 // -- BONUS: add Music for style points, cross the M out in the Title page
 
@@ -16,15 +17,16 @@
 #include "FEHKeyboard.h"
 #include "FEHSound.h" // For Funsies
 
-// This was included becuase of a bug with LiveShare that would not let the file build without it. 
-using namespace std;
-
 // Load images for sprites.
 FEHImage M("MichiganM.png"); // Reference: https://brand.umich.edu/logos/
 
 // Load music for menu and gameplay. (PROGRESSING)
 // FEHSound MenuMusic("MenuMusic.wav");
 // FEHSound GameMusic("GameMusic.wav");
+
+//-----------------------------------------------------------------------------------------------------------------------------------------
+// (ROWAN) STATISTICS CLASS:
+//-----------------------------------------------------------------------------------------------------------------------------------------
 
 // The 'statsc' class type is used to store the number of wins and the fastest time out for each player.
 class statsc
@@ -146,6 +148,9 @@ int game(int turn, statsc *stats)
     FEHImage field("Playingfield.png");
     field.Draw(0, 0);
 
+    // Draw Maze
+    DrawMaze();
+
     // Lines marking the borders are drawn in the simulator.
     LCD.SetFontColor(WHITE);
     LCD.DrawHorizontalLine( 0, 1, 319 );
@@ -167,9 +172,6 @@ int game(int turn, statsc *stats)
 
         // The countdown timer is displayed on the screen. 
         DispClock(start_time);
-
-        // Draw Maze
-        DrawMaze();
 
         // OHIO MOVEMENT
         // The program waits until W,A,S, or D is pressed and moves the avatar accordingly.
@@ -242,14 +244,14 @@ int game(int turn, statsc *stats)
         // This was done so that a background could be implemented without having to worry about the avatars drawing black over the screen.  
         if (moved)
         {
-            LCD.Clear();
             field.Draw(0, 0);
+            DrawMaze();
+            DispClock(start_time);
             LCD.SetFontColor(WHITE);
             LCD.DrawHorizontalLine(0, 1, 319);
             LCD.DrawHorizontalLine(239, 1, 319);
             LCD.DrawVerticalLine(0, 1, 239);
             LCD.DrawVerticalLine(319, 1, 239);
-            DispClock(start_time);
             GenerateOhio(x1, y1, r);
             GenerateTTUN(x2, y2, r);
         }
@@ -271,7 +273,7 @@ int game(int turn, statsc *stats)
                 LCD.SetFontScale(1);
                 LCD.WriteAt("Time's Up! Michigan Won!", 20, 110);
                 LCD.Update();
-                Sleep(2.0);
+                Sleep(2000);
 
                 // The 'game' function returns 2 so that the next round starts with Michigan.
                 return 2;
@@ -287,7 +289,7 @@ int game(int turn, statsc *stats)
                 LCD.SetFontScale(1);
                 LCD.WriteAt("Time's Up! Ohio Won!", 35, 110);
                 LCD.Update();
-                Sleep(2.0);
+                Sleep(2000);
             
                 // The 'game' function returns 1 so that the next round starts with Ohio.
                 return 1;
@@ -314,7 +316,7 @@ int game(int turn, statsc *stats)
             LCD.SetFontScale(1);
             LCD.WriteAt("TAGGED!", 120, 60);
             LCD.Update();
-            Sleep(2.0);
+            Sleep(2000);
             
             // If it is currently Ohio's turn...
             if (turn ==1)
@@ -706,24 +708,16 @@ bool clockCollision (int x1, int y1)
     // because the collision detection is based on the center of the sprite, with
     // the radius of 10
     
-    if (y1 >= 110 - 10 && y1 <= 140 + 10 && x1 >= 120 - 10 && x1 <= 200 + 10)
-    {
-        return true;
-    }
-    else
-    {
-        return false;
-    }
+    return (y1 >= 110 - 10 && y1 <= 140 + 10 && x1 >= 120 - 10 && x1 <= 200 + 10);
 }
 
 //-----------------------------------------------------------------------------------------------------------------------------------------
 // (SHAUN) Maze FUNCTION:
 //-----------------------------------------------------------------------------------------------------------------------------------------
+
 // This Function creates a maze, to make the game more engaging.
 void DrawMaze()
 {
-
-    // Bug: Colors flicker when Sprites move
     // Draw L-Shape in the Top Left
     // Side Rectangle
     LCD.SetFontColor(WHITE);
@@ -768,7 +762,6 @@ void DrawMaze()
     // Erase the Overlap
     LCD.SetFontColor(DARKSEAGREEN);
     LCD.FillRectangle(180, 206, 20, 8);
-    LCD.Update();
 }
 
 
