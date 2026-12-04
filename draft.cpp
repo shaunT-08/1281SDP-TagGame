@@ -210,7 +210,7 @@ int game(int turn, statsc *stats)
     const int r = 10;
 
     // The background for the game is called and drawn. 
-    FEHImage field("Playingfield.png");
+    FEHImage field("Playingfield.png"); // Drawn on Pixilart.com
     field.Draw(0, 0);
 
     // The rectangular obstacles are drawn to the screen with this funciton. 
@@ -511,7 +511,7 @@ int Menu()
     LCD.SetFontScale(1);
 
     // An image is called as a background for the menu screen.
-    FEHImage helmets("stadium.png");
+    FEHImage helmets("stadium.png"); // Created using Google's Gemini
     helmets.Draw(0, 0);
 
     // 'PLAY' button is created.
