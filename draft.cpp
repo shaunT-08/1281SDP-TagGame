@@ -66,45 +66,21 @@ class Buckeye
     int r;
 
     public:
-    Buckeye(int x = 0, int y = 0, int r = 10);
-    void GenerateOhio(int x1, int y1, int r1);
+    Buckeye(int x = 0, int y = 0);
+    void GenerateOhio(int x1, int y1);
 };
 
-Buckeye::Buckeye(int x1, int y1, int r1)
+Buckeye::Buckeye(int x1, int y1)
 {
     x = x1;
     y = y1;
-    r = r1;
 }
 
-void Buckeye::GenerateOhio(int x1, int y1, int r1)
+void Buckeye::GenerateOhio(int x1, int y1)
 {
-
-
+    // The OSU sprite image is drawn to the screen. 
+    // For reference, the image also has a radius of 10 pixels. 
     OSU.Draw(x1 - 10, y1 - 10);
-
-    // Generate the Ohio sprites.
-    /*LCD.SetFontColor(RED);
-    LCD.FillCircle(x1, y1, r1);
-    LCD.SetFontColor(WHITE);
-    LCD.DrawCircle(x1, y1, r1);
-    LCD.SetFontColor(TAN);
-    LCD.FillCircle(x1, y1, r1 - 2);
-    
-    // Brutus Eyes
-    LCD.SetFontColor(WHITE);
-    LCD.FillCircle(x1 - 4, y1 - 2, 3);
-    LCD.FillCircle(x1 + 4, y1 - 2, 3);
-    LCD.SetFontColor(BLACK);
-    LCD.FillCircle(x1 - 4, y1 - 2, 2);
-    LCD.FillCircle(x1 + 4, y1 - 2, 2);
-    LCD.FillRectangle(x1 - 6, y1 - 6, 5, 1);
-    LCD.FillRectangle(x1 + 2, y1 - 6, 5, 1);
-
-
-    // Brutus Mouth
-    LCD.SetFontColor(RED);
-    LCD.FillRectangle(x1 - 4, y1 + 2, 8, 2);*/
 }
 
 //-----------------------------------------------------------------------------------------------------------------------------------------
