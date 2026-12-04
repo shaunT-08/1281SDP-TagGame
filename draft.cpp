@@ -79,6 +79,8 @@ Buckeye::Buckeye(int x1, int y1, int r1)
 
 void Buckeye::GenerateOhio(int x1, int y1, int r1)
 {
+
+
     Brutus.Draw(x1 - 10, y1 - 10);
 
     // Generate the Ohio sprites.
