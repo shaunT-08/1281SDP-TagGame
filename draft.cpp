@@ -822,7 +822,7 @@ void DrawMaze()
 bool hitsRect(int x1, int y1, int left, int top, int right, int bottom)
 {
     const int buffer = 10; // sprite radius
-    return x1 >= left - buffer && x1 <= right + buffer && y1 >= top - buffer && y1 <= bottom + buffer;
+    return x1 > left - buffer && x1 < right + buffer && y1 > top - buffer && y1 < bottom + buffer;
 }
 
 // Returns true if a player centred at (x1, y1) would overlap any maze wall.
