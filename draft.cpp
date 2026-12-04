@@ -1,12 +1,3 @@
-// Tasks for Shaun:
-// -- Generate the Walls (DONE)
-// -- Collision Mechanics (DONE)
-// -- Make the sprites more complex (PROGRESSING)
-// -- Add another Class (DONE)
-// -- BONUS: add Music for style points, cross the M out in the Title page
-
-// -- FIX PIXEL BUFFER BETWEEN SPRITES AND WALLS
-
 //-----------------------------------------------------------------------------------------------------------------------------------------
 // PRE-PROCESSING:
 //-----------------------------------------------------------------------------------------------------------------------------------------
@@ -16,12 +7,12 @@
 #include "FEHLCD.h"
 #include "FEHUtility.h"
 #include "FEHKeyboard.h"
-#include "FEHSound.h" // For Funsies
+#include "FEHSound.h"
 
 // This was included becuase of a bug with LiveShare that would not let the file build without it. 
 using namespace std;
 
-// Load images for sprites.
+// The images for the sprites are called from the native folder. 
 FEHImage M("MichiganM.png"); // Reference: https://brand.umich.edu/logos/
 FEHImage OSU("BlockO.png"); // Drawn on Pixilart.com
 
@@ -55,9 +46,10 @@ class statsc
 };
 
 //-----------------------------------------------------------------------------------------------------------------------------------------
-// (SHAUN) SPRTIE CLASS FOR OHIO STATE:
+// (SHAUN) SPRITE CLASS FOR OHIO STATE:
 //-----------------------------------------------------------------------------------------------------------------------------------------
 
+// This class is used to generate the OSU avatar at the indicated coordinates on the screen. 
 class Buckeye
 {
     private:
@@ -78,7 +70,7 @@ Buckeye::Buckeye(int x1, int y1)
 void Buckeye::GenerateOhio(int x1, int y1)
 {
     // The OSU sprite image is drawn to the screen. 
-    // For reference, the image also has a radius of 10 pixels. 
+    // For reference, the image also has a radius of 10 pixels.  
     OSU.Draw(x1 - 10, y1 - 10);
 }
 
@@ -86,6 +78,9 @@ void Buckeye::GenerateOhio(int x1, int y1)
 // (SHAUN) SPRITE CLASS FOR MICHIGAN:
 //-----------------------------------------------------------------------------------------------------------------------------------------
 
+// This class is used to generate the Michigan avatar at the indicated coordinates on the screen. 
+// Unlike the OSU sprite, the Michigan sprite consists of multiple layers of circles and an 'm' drawn in on top. 
+// The variable 'r' is used to define the radius of the circles. 
 class TTUN
 {
     private:
@@ -107,7 +102,7 @@ TTUN::TTUN(int x2, int y2, int r2)
 
 void TTUN::GenerateTTUN(int x2, int y2, int r) {
     
-    // Generate the Michigan sprites.
+    // This block generates the shapes for the Michigan sprite. 
     LCD.SetFontColor(BLUE);
     LCD.FillCircle(x2, y2, r);
     LCD.SetFontColor(WHITE);
@@ -115,27 +110,25 @@ void TTUN::GenerateTTUN(int x2, int y2, int r) {
     LCD.SetFontColor(DARKBLUE);
     LCD.FillCircle(x2, y2, r - 2);
     
-    // Add the M
+    // The 'm' is drawn in on top of the circles. 
     M.Draw(x2 - 7, y2 - 5);
 }
 
 
 // The function prototypes are given here. For an overview of each function, see the function definition section.
-float GameClock(float);
-void DispClock(float);
-bool clockCollision (int x1, int y1);
-bool hitsRect(int x1, int y1, int left, int top, int right, int bottom);
-bool WallCollision(int x1, int y1);
-
 int Menu();
 int game(int turn, statsc *stats);
+void quit();
 void statsf(statsc *stats);
 void instructions();
 void credits();
 void exit_button();
-void quit();
-
 void DrawMaze();
+bool clockCollision (int x1, int y1);
+bool hitsRect(int x1, int y1, int left, int top, int right, int bottom);
+bool WallCollision(int x1, int y1);
+float GameClock(float);
+void DispClock(float);
 
 //-----------------------------------------------------------------------------------------------------------------------------------------
 // MAIN FUNCTION:
@@ -145,7 +138,7 @@ void DrawMaze();
 int main()
 {
     // The variables 'choice' and 'turn' are used to keep track of the user's menu selection and which team's turn it is to be 'it'.
-    // 'Turn' is initialized to 1 so that Ohio State starts by default. (This is on purpose, go Bucks.)
+    // 'Turn' is initialized to 1 so that Ohio State starts by default. (This is on purpose, go Bucks!)
     int choice, turn=1;
     
     // A version of the 'statsc' class called 'stats' is declared to save the information from each round.
@@ -164,10 +157,11 @@ int main()
             case 1: turn = game(turn, &stats); break; // Run the game.
             case 2: statsf(&stats); break; // Display 'stats' screen. 
             case 3: instructions(); break; // Display 'How to Play' screen.
-            case 4: credits(); break; // Display 'credits' screen.
+            case 4: credits(); break; // Display 'Credits' screen.
         }   
     }
 }
+
 
 //-----------------------------------------------------------------------------------------------------------------------------------------
 // FUNCTION DEFINITIONS:
@@ -219,7 +213,7 @@ int game(int turn, statsc *stats)
     FEHImage field("Playingfield.png");
     field.Draw(0, 0);
 
-    // Draw Maze
+    // The rectangular obstacles are drawn to the screen with this funciton. 
     DrawMaze();
 
     // Lines marking the borders are drawn in the simulator.
@@ -251,6 +245,7 @@ int game(int turn, statsc *stats)
         // The program waits until W,A,S, or D is pressed and moves the avatar accordingly.
         // The 'if' statements in the middle of the movement mechanic set the borders of the game.
         // The 'if' statements also 'snap' the avatar to the borders when they get close to improve the collision mechanics. 
+        // The 'else if' statement is included to erase a buffer between the sprites and the walls of the obstacles. 
 
         // 'moved' is used to record whether or not a movement was completed. 
         bool moved = false;
@@ -316,7 +311,7 @@ int game(int turn, statsc *stats)
             }
         }
 
-        //MICHIGAN MOVEMENT
+        // MICHIGAN MOVEMENT
         // Arrow Keys
         if (Keyboard.isPressed(KEY_UP))
         {
@@ -438,8 +433,7 @@ int game(int turn, statsc *stats)
         // TAG MECHANIC
         // The following logic checks if the players have collided.
         // The program achieves this by using the equation:
-        // sqrt((x1-x2)^2 + (y1-y2)^2) <= 2r
-        // or (x1-x2)^2 + (y1-y2)^2 <= (2r)^2
+        // sqrt((x1-x2)^2 + (y1-y2)^2) <= 2r or (x1-x2)^2 + (y1-y2)^2 <= (2r)^2
         // This equation was derived from the pythagorean theorem and solves for the straight line distance between the two circles.
         // If the distance is less than 20 (2x the radius), then the program considers the players to have collided.
         
@@ -510,6 +504,7 @@ float GameClock(float start_time)
 // (ROWAN) MENU FUNCTION:
 //-----------------------------------------------------------------------------------------------------------------------------------------
 
+// This function is used to display the main menu to the screen. 
 int Menu()
 {
     LCD.Clear();
@@ -549,7 +544,6 @@ int Menu()
     LCD.SetFontScale(2);
     LCD.WriteAt("THE Game", 60, 20);
     
-
     // The 'm' in 'Game' is crossed out.
     LCD.SetFontColor(RED);
     LCD.WriteAt("X", 204,23);
@@ -598,9 +592,7 @@ int Menu()
                 // 'menu' returns 4 for Credits.
                 return 4;
             }
-
         }
-
     }
 }
 
@@ -608,10 +600,11 @@ int Menu()
 // (ROWAN) STATS FUNCTION:
 //-----------------------------------------------------------------------------------------------------------------------------------------
 
+// The statistics for each round are printed to the screen. 
 // Inputs: Pointer to the class 'stats'.
 void statsf(statsc *stats)
 {
-    // The categories are printed to the screen.
+    // The categories are displayed. 
     // 'stats' tracks the number of wins and the fastest time out for each user.
     LCD.Clear();
     LCD.SetFontScale(0.5);
@@ -684,6 +677,7 @@ void statsf(statsc *stats)
 // (ROWAN) CREDITS FUNCTION:
 //-----------------------------------------------------------------------------------------------------------------------------------------
 
+// The credits and references page is written to the screen. 
 void credits()
 {
     // Print the credits page. 
@@ -697,7 +691,7 @@ void credits()
     LCD.WriteAt("References / Sources:", 30, 80);
     LCD.WriteAt("- OSU FEH 1281.01 SDP Simulator Tutorials", 30, 100);
     LCD.WriteAt("- VSCode Copilot", 30, 120);
-    LCD.WriteAt("- Field image hand-drawn using Pixilart.com", 30, 140);
+    LCD.WriteAt("- Field image and OSU sprite drawn using Pixilart.com", 30, 140);
     LCD.WriteAt("- Menu image created using Google's Gemini", 30, 160);
     LCD.WriteAt("- Michigan M sourced from:", 30, 180);
     LCD.WriteAt("  https://brand.umich.edu/logos/", 30, 190);
@@ -710,9 +704,10 @@ void credits()
 // (ROWAN) INSTRUCTIONS FUNCTION:
 //-----------------------------------------------------------------------------------------------------------------------------------------
 
+// The instructions and keybinds for 'THE Game' are printed to the screen. 
 void instructions()
 {
-    // The rules and keybinds are printed to the screen.
+    // The rules and keybinds are displayed. 
     LCD.Clear();
     LCD.SetFontScale(0.5);
     LCD.SetFontColor(WHITE);
@@ -728,6 +723,7 @@ void instructions()
 // (ROWAN) QUIT FUNCTION:
 //-----------------------------------------------------------------------------------------------------------------------------------------
 
+// The program terminates after writing a closing message. 
 void quit()
 {
     // A closing message is printed to the screen. 
@@ -742,6 +738,7 @@ void quit()
 // (ROWAN) EXIT BUTTON FUNCTION:
 //-----------------------------------------------------------------------------------------------------------------------------------------
 
+// This function is used on multiple menu pages to allow the user to return to the main menu. 
 void exit_button()
 {
     // This function sets up a universal exit button that quits the current page and sends the user back to the main menu.
@@ -771,13 +768,10 @@ void exit_button()
 }
 
 //-----------------------------------------------------------------------------------------------------------------------------------------
-// (SHAUN) GENERATE SPRITES FUNCTIONS:
-//-----------------------------------------------------------------------------------------------------------------------------------------
-
-//-----------------------------------------------------------------------------------------------------------------------------------------
 // (SHAUN) CLOCK DISPLAY FUNCTION:
 //-----------------------------------------------------------------------------------------------------------------------------------------
 
+// The countdown timer is displayed in the center of the screen so the users know how much time is left in the round. 
 void DispClock(float start_time)
 {
     // 'time_remaining' calculates the amount of time left by subtracting the elapsed time from 20. 
@@ -802,7 +796,8 @@ void DispClock(float start_time)
     {
         LCD.SetFontColor(GREEN);
     }
-        
+    
+    // The time is displayed to the screen. 
     LCD.WriteAt(time_remaining, 125, 115);
 }
 
@@ -810,20 +805,21 @@ void DispClock(float start_time)
 // (SHAUN) CLOCK COLLISION FUNCTION:
 //-----------------------------------------------------------------------------------------------------------------------------------------
 
+// A seperate collision function for the clock was created for debugging purposes. 
 bool clockCollision (int x1, int y1)
 {
+    // 'hitsRect' was used to determine the collision boundaries. 
     return hitsRect(x1, y1, 120, 110, 200, 140);
 }
 
 //-----------------------------------------------------------------------------------------------------------------------------------------
-// (SHAUN) Maze FUNCTION:
+// (SHAUN) MAZE / COLLISION FUNCTIONS:
 //-----------------------------------------------------------------------------------------------------------------------------------------
 
-// This Function creates a maze, to make the game more engaging.
+// This function creates a maze to make the game more engaging. 
 void DrawMaze()
 {
-
-    // Draw L-Shape in the Top Left
+    // Draw L-Shape in the Top Left.
         // Side Rectangle
         LCD.SetFontColor(WHITE);
         LCD.DrawRectangle(65, 25, 100, 30);
@@ -877,15 +873,15 @@ void DrawMaze()
     // Bottom Center Upside Down T: x 170-210 for y 205-215, x 185-195 for y 175-215
 
 
-// Checks if a rectangle (left, top, right, bottom), grown by the sprite radius on every side, contains the point (x1, y1).
-// Like clockCollision, the buffer means the whole circle is checked, not just its center.
+// Checks if a rectangle (left, top, right, bottom) grown by the sprite radius on every side contains the point (x1, y1).
+// 'buffer' means the whole circle is checked, not just its center.
 bool hitsRect(int x1, int y1, int left, int top, int right, int bottom)
 {
     const int buffer = 10; // sprite radius
     return x1 >= left - buffer && x1 <= (right-1) + buffer && y1 >= top - buffer && y1 <= (bottom-1) + buffer;
 }
 
-// Returns true if a player centred at (x1, y1) would overlap any maze wall.
+// Returns true if a player centred at (x1, y1) overlaps any maze wall.
 bool WallCollision(int x1, int y1) {
 
     // Top Left L-Shape
