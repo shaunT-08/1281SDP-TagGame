@@ -82,7 +82,7 @@ void Buckeye::GenerateOhio(int x1, int y1, int r1)
     Brutus.Draw(x1 - 10, y1 - 10);
 
     // Generate the Ohio sprites.
-    LCD.SetFontColor(RED);
+    /*LCD.SetFontColor(RED);
     LCD.FillCircle(x1, y1, r1);
     LCD.SetFontColor(WHITE);
     LCD.DrawCircle(x1, y1, r1);
@@ -102,7 +102,7 @@ void Buckeye::GenerateOhio(int x1, int y1, int r1)
 
     // Brutus Mouth
     LCD.SetFontColor(RED);
-    LCD.FillRectangle(x1 - 4, y1 + 2, 8, 2);
+    LCD.FillRectangle(x1 - 4, y1 + 2, 8, 2);*/
 }
 
 //-----------------------------------------------------------------------------------------------------------------------------------------
