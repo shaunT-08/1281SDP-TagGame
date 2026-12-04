@@ -63,7 +63,6 @@ class Buckeye
     private:
     int x;
     int y;
-    int r;
 
     public:
     Buckeye(int x = 0, int y = 0);
