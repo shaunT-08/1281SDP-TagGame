@@ -93,8 +93,8 @@ void Buckeye::GenerateOhio(int x1, int y1, int r1)
     LCD.SetFontColor(BLACK);
     LCD.FillCircle(x1 - 4, y1 - 2, 2);
     LCD.FillCircle(x1 + 4, y1 - 2, 2);
-    LCD.FillRectangle(x1 - 7, y1 - 5, 4, 1);
-    LCD.FillRectangle(x1 + 7, y1 - 5, 4, 1);
+    LCD.FillRectangle(x1 - 6, y1 - 6, 5, 1);
+    LCD.FillRectangle(x1 + 1, y1 - 6, 5, 1);
 
 
     // Brutus Mouth
