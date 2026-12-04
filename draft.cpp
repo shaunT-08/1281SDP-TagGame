@@ -23,6 +23,7 @@ using namespace std;
 
 // Load images for sprites.
 FEHImage M("MichiganM.png"); // Reference: https://brand.umich.edu/logos/
+FEHImage Brutus("Brutus.png"); // Drawn on Pixilart.com
 
 // Load music for menu and gameplay. (PROGRESSING)
 // FEHSound MenuMusic("MenuMusic.wav");
@@ -78,6 +79,8 @@ Buckeye::Buckeye(int x1, int y1, int r1)
 
 void Buckeye::GenerateOhio(int x1, int y1, int r1)
 {
+    Brutus.Draw(x1 - 10, y1 - 10);
+
     // Generate the Ohio sprites.
     LCD.SetFontColor(RED);
     LCD.FillCircle(x1, y1, r1);
