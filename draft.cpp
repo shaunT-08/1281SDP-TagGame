@@ -816,7 +816,7 @@ bool clockCollision (int x1, int y1)
     // The clock box spans x 120-200 and y 110-140, but a 10 point buffer is added
     // because the collision detection is based on the center of the sprite, with
     // the radius of 10
-    return (x1 >= 120 - 10 && x1 <= 200 + 10 && y1 >= 110 - 10 && y1 <= 140 + 10);
+    return (x1 > 120 - 10 && x1 < 200 + 10 && y1 > 110 - 10 && y1 < 140 + 10);
 }
 
 //-----------------------------------------------------------------------------------------------------------------------------------------
@@ -886,7 +886,7 @@ void DrawMaze()
 bool hitsRect(int x1, int y1, int left, int top, int right, int bottom)
 {
     const int buffer = 10; // sprite radius
-    return x1 >= left - buffer && x1 <= right + buffer && y1 >= top - buffer && y1 <= bottom + buffer;
+    return x1 > left - buffer && x1 < right + buffer && y1 > top - buffer && y1 < bottom + buffer;
 }
 
 // Returns true if a player centred at (x1, y1) would overlap any maze wall.
