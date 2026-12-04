@@ -231,8 +231,8 @@ int game(int turn, statsc *stats)
     LCD.DrawVerticalLine(319, 1, 239);
 
     // The players' characters are drawn in the simulator with their respective functions.
-    Buckeye Buckeye1(x1, y1, r);
-    Buckeye1.GenerateOhio(x1, y1, r);
+    Buckeye Buckeye1(x1, y1);
+    Buckeye1.GenerateOhio(x1, y1);
 
     TTUN TTUN1(x2, y2, r);
     TTUN1.GenerateTTUN(x2, y2, r);
@@ -328,7 +328,7 @@ int game(int turn, statsc *stats)
             LCD.DrawVerticalLine(0, 1, 239);
             LCD.DrawVerticalLine(319, 1, 239);
             DispClock(start_time);
-            Buckeye1.GenerateOhio(x1, y1, r);
+            Buckeye1.GenerateOhio(x1, y1);
             TTUN1.GenerateTTUN(x2, y2, r);
         }
 
