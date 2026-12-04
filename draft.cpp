@@ -258,28 +258,28 @@ int game(int turn, statsc *stats)
         // Ohio movement: W, A, S, D
         if (Keyboard.isPressed(KEY_W) && (y1 > 11 && !clockCollision(x1, y1 - 2) && !WallCollision(x1, y1 - 2)))
         {
-            y1 -= 1;
+            y1 -= 2;
             if (y1 < 11) y1 = 11;
             moved = true;
         }
 
         if (Keyboard.isPressed(KEY_A) && (x1 > 11 && !clockCollision(x1 - 2, y1) && !WallCollision(x1 - 2, y1)))
         {
-            x1 -= 1;
+            x1 -= 2;
             if (x1 < 11) x1 = 11;
             moved = true;
         }
 
         if (Keyboard.isPressed(KEY_D) && (x1 < 308 && !clockCollision(x1 + 2, y1) && !WallCollision(x1 + 2, y1)))
         {
-            x1 += 1;
+            x1 += 2;
             if (x1 > 308) x1 = 308;
             moved = true;
         }
 
         if (Keyboard.isPressed(KEY_S) && (y1 < 228 && !clockCollision(x1, y1 + 2) && !WallCollision(x1, y1 + 2)))
         {
-            y1 += 1;
+            y1 += 2;
             if (y1 > 228) y1 = 228;
             moved = true;
         }
@@ -288,28 +288,28 @@ int game(int turn, statsc *stats)
         // Arrow Keys
         if (Keyboard.isPressed(KEY_UP) && (y2 > 11 && !clockCollision(x2, y2 - 2) && !WallCollision(x2, y2 - 2)))
         {
-            y2 -= 1;
+            y2 -= 2;
             if (y2 < 11) y2 = 11;
             moved = true;
         }
 
         if (Keyboard.isPressed(KEY_LEFT) && (x2 > 11 && !clockCollision(x2 - 2, y2) && !WallCollision(x2 - 2, y2)))
         {
-            x2 -= 1;
+            x2 -= 2;
             if (x2 < 11) x2 = 11;
             moved = true;
         }
 
         if (Keyboard.isPressed(KEY_RIGHT) && (x2 < 308 && !clockCollision(x2 + 2, y2) && !WallCollision(x2 + 2, y2)))
         {
-            x2 += 1;
+            x2 += 2;
             if (x2 > 308) x2 = 308;
             moved = true;
         }
 
         if (Keyboard.isPressed(KEY_DOWN) && (y2 < 228 && !clockCollision(x2, y2 + 2) && !WallCollision(x2, y2 + 2)))
         {
-            y2 += 1;
+            y2 += 2;
             if (y2 > 228) y2 = 228;
             moved = true;
         }
