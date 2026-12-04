@@ -87,9 +87,12 @@ void Buckeye::GenerateOhio(int x1, int y1, int r1)
     LCD.FillCircle(x1, y1, r1 - 2);
     
     // Brutus Eyes
-    LCD.SetFontColor(BLACK);
+    LCD.SetFontColor(WHITE);
     LCD.FillCircle(x1 - 4, y1 - 2, 2);
     LCD.FillCircle(x1 + 4, y1 - 2, 2);
+    LCD.SetFontColor(BLACK);
+    LCD.FillCircle(x1 - 4, y1 - 2, 1);
+    LCD.FillCircle(x1 + 4, y1 - 2, 1);
 
     // Brutus Mouth
     LCD.SetFontColor(RED);
