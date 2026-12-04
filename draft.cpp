@@ -821,7 +821,7 @@ void DrawMaze()
 // Like clockCollision, the buffer means the whole circle is checked, not just its center.
 bool hitsRect(int x1, int y1, int left, int top, int right, int bottom)
 {
-    const int buffer = 9; // sprite radius
+    const int buffer = 10; // sprite radius
     return x1 >= left - buffer && x1 <= right + buffer && y1 >= top - buffer && y1 <= bottom + buffer;
 }
 
