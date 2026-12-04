@@ -812,11 +812,7 @@ void DispClock(float start_time)
 
 bool clockCollision (int x1, int y1)
 {
-    // This function checks to see if a player centred at (x1, y1) would overlap the clock box.
-    // The clock box spans x 120-200 and y 110-140, but a 10 point buffer is added
-    // because the collision detection is based on the center of the sprite, with
-    // the radius of 10
-    return (x1 >= 120 - 10 && x1 <= 200 + 10 && y1 >= 110 - 10 && y1 <= 140 + 10);
+    return hitsRect(x1, y1, 120, 110, 200, 140);
 }
 
 //-----------------------------------------------------------------------------------------------------------------------------------------
