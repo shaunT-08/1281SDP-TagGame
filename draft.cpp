@@ -23,7 +23,7 @@ using namespace std;
 
 // Load images for sprites.
 FEHImage M("MichiganM.png"); // Reference: https://brand.umich.edu/logos/
-FEHImage Brutus("Brutus (1).png"); // Drawn on Pixilart.com
+FEHImage Brutus("BlockO.png"); // Drawn on Pixilart.com
 
 // Load music for menu and gameplay. (PROGRESSING)
 // FEHSound MenuMusic("MenuMusic.wav");
