@@ -691,7 +691,7 @@ void credits()
     LCD.WriteAt("References / Sources:", 30, 80);
     LCD.WriteAt("- OSU FEH 1281.01 SDP Simulator Tutorials", 30, 100);
     LCD.WriteAt("- VSCode Copilot", 30, 120);
-    LCD.WriteAt("- Field image and OSU sprite drawn using Pixilart.com", 30, 140);
+    LCD.WriteAt("- Field and OSU sprite drawn using Pixilart.com", 30, 140);
     LCD.WriteAt("- Menu image created using Google's Gemini", 30, 160);
     LCD.WriteAt("- Michigan M sourced from:", 30, 180);
     LCD.WriteAt("  https://brand.umich.edu/logos/", 30, 190);
