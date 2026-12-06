@@ -570,7 +570,7 @@ int Menu()
     while (true)
     {
         LCD.Update();
-
+        updateMenuMusic();
         
         // This 'if' structure detects when the user clicks on the screen.
         if (LCD.Touch(&x, &y))
