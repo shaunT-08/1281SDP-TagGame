@@ -8,6 +8,7 @@
 #include "FEHUtility.h"
 #include "FEHKeyboard.h"
 #include "FEHSound.h"
+#include "time.h"
 
 // This was included becuase of a bug with LiveShare that would not let the file build without it. 
 using namespace std;
@@ -17,7 +18,7 @@ FEHImage M("MichiganM.png"); // Reference: https://brand.umich.edu/logos/
 FEHImage OSU("BlockO.png"); // Drawn on Pixilart.com
 
 // Load music for menu and gameplay. (PROGRESSING)
-FEHSound MenuMusic("MenuMusicSloopy.wav");
+FEHSound MenuMusic("MenuMusicSloopyEdit.wav");
 // FEHSound GameMusic("GameMusic.wav");
 
 //-----------------------------------------------------------------------------------------------------------------------------------------
@@ -513,6 +514,8 @@ int Menu()
     // Menu Music is played in the background.
     MenuMusic.play();
 
+    int music_start = time(NULL);
+
     // An image is called as a background for the menu screen.
     FEHImage helmets("stadium.png"); // Created using Google's Gemini
     helmets.Draw(0, 0);
@@ -560,6 +563,13 @@ int Menu()
     {
         LCD.Update();
 
+        // Music loops if the entire track has played.
+        if (time(NULL) - music_start >= 73)
+        {
+            MenuMusic.restart();
+            music_start = time(NULL);
+        }
+
         // This 'if' structure detects when the user clicks on the screen.
         if (LCD.Touch(&x, &y))
         {
@@ -570,7 +580,7 @@ int Menu()
 
                 // Menu Music is stopped when the game starts.
                 MenuMusic.pause();
-
+                
                 return 1;
             }
 
