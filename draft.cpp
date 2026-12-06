@@ -17,7 +17,7 @@ FEHImage M("MichiganM.png"); // Reference: https://brand.umich.edu/logos/
 FEHImage OSU("BlockO.png"); // Drawn on Pixilart.com
 
 // Load music for menu and gameplay. (PROGRESSING)
-// FEHSound MenuMusic("MenuMusic.wav");
+FEHSound MenuMusic("MenuMusicSloopy.wav");
 // FEHSound GameMusic("GameMusic.wav");
 
 //-----------------------------------------------------------------------------------------------------------------------------------------
@@ -510,6 +510,9 @@ int Menu()
     LCD.Clear();
     LCD.SetFontScale(1);
 
+    // Menu Music is played in the background.
+    MenuMusic.play();
+
     // An image is called as a background for the menu screen.
     FEHImage helmets("stadium.png"); // Created using Google's Gemini
     helmets.Draw(0, 0);
@@ -564,12 +567,20 @@ int Menu()
             if (play_button.Pressed(x, y, 0))
             {
                 // 'menu' returns 1 for PLAY.
+
+                // Menu Music is stopped when the game starts.
+                MenuMusic.pause();
+
                 return 1;
             }
 
             else if (quit_button.Pressed(x, y, 0))
             {
                 // 'menu' returns 0 for QUIT.
+
+                // Menu Music is stopped when the user quits.
+                MenuMusic.pause();
+
                 return 0;
             }
 
