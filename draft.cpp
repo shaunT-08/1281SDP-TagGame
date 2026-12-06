@@ -21,6 +21,11 @@ FEHImage OSU("BlockO.png"); // Drawn on Pixilart.com
 FEHSound MenuMusic("MenuMusicSloopyEdit.wav");
 // FEHSound GameMusic("GameMusic.wav");
 
+// Constants for music times
+float music_start = 0.0;
+const float MENU_MUSIC_DURATION = 73.7; // Duration of the menu music in seconds
+bool menu_music_playing = false;
+
 //-----------------------------------------------------------------------------------------------------------------------------------------
 // (ROWAN) STAT CLASS:
 //-----------------------------------------------------------------------------------------------------------------------------------------
@@ -130,6 +135,8 @@ bool hitsRect(int x1, int y1, int left, int top, int right, int bottom);
 bool WallCollision(int x1, int y1);
 float GameClock(float);
 void DispClock(float);
+void startMenuMusic(); 
+void updateMenuMusic();
 
 //-----------------------------------------------------------------------------------------------------------------------------------------
 // MAIN FUNCTION:
@@ -511,10 +518,10 @@ int Menu()
     LCD.Clear();
     LCD.SetFontScale(1);
 
-    // Menu Music is played in the background.
-    MenuMusic.play();
-
-    int music_start = time(NULL);
+    if (!menu_music_playing)
+    {
+        startMenuMusic();
+    }
 
     // An image is called as a background for the menu screen.
     FEHImage helmets("stadium.png"); // Created using Google's Gemini
@@ -558,13 +565,6 @@ int Menu()
     // The variables 'x' and 'y' are initialized to track the cursor.
     float x, y;
 
-    // Music loops if the entire track has played.
-    if (time(NULL) - music_start >= 73)
-    {
-        MenuMusic.restart();
-        music_start = time(NULL);
-    }
-
 
     // This 'while' loop determines whether any of the icons on the menu page have been selected.
     while (true)
@@ -579,9 +579,9 @@ int Menu()
             if (play_button.Pressed(x, y, 0))
             {
                 // 'menu' returns 1 for PLAY.
-
-                // Menu Music is stopped when the game starts.
-                MenuMusic.pause();
+                
+                MenuMusic.pause(); // Stop Menu Music
+                menu_music_playing = false; // Stop menu music
                 
                 return 1;
             }
@@ -589,9 +589,9 @@ int Menu()
             else if (quit_button.Pressed(x, y, 0))
             {
                 // 'menu' returns 0 for QUIT.
-
-                // Menu Music is stopped when the user quits.
-                MenuMusic.pause();
+                
+                MenuMusic.pause(); // Stop Menu Music
+                menu_music_playing = false; // Stop menu music
 
                 return 0;
             }
@@ -935,4 +935,24 @@ bool WallCollision(int x1, int y1) {
 // (SHAUN) MUSIC FUNCTION:
 //-----------------------------------------------------------------------------------------------------------------------------------------
 
-// PROGRESSING 
+// PROGRESSING
+
+// Menu Music is played when the menu opens
+void startMenuMusic()
+{
+    MenuMusic.restart();
+    MenuMusic.play();
+    music_start = TimeNow();
+
+    menu_music_playing = true;
+
+}
+
+// Call on every pass of a waiting loop: restarts the track when it has finished.
+void updateMenuMusic()
+{
+    if (TimeNow() - music_start >= MENU_MUSIC_DURATION)
+    {
+        startMenuMusic();         // play it again and reset the start time
+    }
+}
