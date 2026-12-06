@@ -558,18 +558,20 @@ int Menu()
     // The variables 'x' and 'y' are initialized to track the cursor.
     float x, y;
 
+    // Music loops if the entire track has played.
+    if (time(NULL) - music_start >= 73)
+    {
+        MenuMusic.restart();
+        music_start = time(NULL);
+    }
+
+
     // This 'while' loop determines whether any of the icons on the menu page have been selected.
     while (true)
     {
         LCD.Update();
 
-        // Music loops if the entire track has played.
-        if (time(NULL) - music_start >= 73)
-        {
-            MenuMusic.restart();
-            music_start = time(NULL);
-        }
-
+        
         // This 'if' structure detects when the user clicks on the screen.
         if (LCD.Touch(&x, &y))
         {
