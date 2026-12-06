@@ -718,9 +718,9 @@ void credits()
     LCD.WriteAt("- Menu image created using Google's Gemini", 30, 160);
     LCD.WriteAt("- Michigan M sourced from:", 30, 180);
     LCD.WriteAt("  https://brand.umich.edu/logos/", 30, 190);
-    LCD.WriteAt("- \"Hang on Sloopy\" sourced from:", 30, 200);
-    LCD.WriteAt("  https://www.youtube.com/watch?v=9BcmcFYh", 30, 210);
-    LCD.WriteAt("  lkU&list=RD9BcmcFYhlkU&start_radio=1", 30, 220);
+    LCD.WriteAt("- \"Hang on Sloopy\" sourced from:", 30, 210);
+    LCD.WriteAt("  https://www.youtube.com/watch?v=9BcmcFYh", 30, 220);
+    LCD.WriteAt("  lkU&list=RD9BcmcFYhlkU&start_radio=1", 30, 230);
     
     // The 'exit_button' function is called to give the user the option to return to the menu screen.
     exit_button();
