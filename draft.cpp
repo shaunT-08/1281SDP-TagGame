@@ -19,7 +19,7 @@ FEHImage OSU("BlockO.png"); // Drawn on Pixilart.com
 
 // Load music for menu and gameplay. (PROGRESSING)
 FEHSound MenuMusic("MenuMusicSloopyEdit.wav"); // Reference: https://www.youtube.com/watch?v=9BcmcFYhlkU&list=RD9BcmcFYhlkU&start_radio=1
-// FEHSound GameMusic("GameMusic.wav");
+// FEHSound GameMusic("GameMusic.wav"); // Was Considering
 
 // Constants for music times
 float music_start = 0.0;
@@ -710,7 +710,7 @@ void credits()
     LCD.WriteAt("DOOMSDAY GAMES",70,0);
     LCD.SetFontColor(WHITE);
     LCD.SetFontScale(0.5);
-    LCD.WriteAt("Developed by Shaun Thomas and Rowan Downie", 30, 40);
+    LCD.WriteAt("Developed by Rowan Downie and Shaun Thomas", 30, 40);
     LCD.WriteAt("References / Sources:", 30, 80);
     LCD.WriteAt("- OSU FEH 1281.01 SDP Simulator Tutorials", 30, 100);
     LCD.WriteAt("- VSCode Copilot", 30, 120);
@@ -937,8 +937,6 @@ bool WallCollision(int x1, int y1) {
 //-----------------------------------------------------------------------------------------------------------------------------------------
 // (SHAUN) MUSIC FUNCTION:
 //-----------------------------------------------------------------------------------------------------------------------------------------
-
-// PROGRESSING
 
 // Menu Music is played when the menu opens
 void startMenuMusic()
