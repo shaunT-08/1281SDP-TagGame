@@ -122,6 +122,7 @@ void TTUN::GenerateTTUN(int x2, int y2, int r) {
 
 
 // The function prototypes are given here. For an overview of each function, see the function definition section.
+// (Rowan) Functions
 int Menu();
 int game(int turn, statsc *stats);
 void quit();
@@ -129,6 +130,8 @@ void statsf(statsc *stats);
 void instructions();
 void credits();
 void exit_button();
+
+// (Shaun) Functions
 void DrawMaze();
 bool clockCollision (int x1, int y1);
 bool hitsRect(int x1, int y1, int left, int top, int right, int bottom);
